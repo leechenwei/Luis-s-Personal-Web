@@ -58,7 +58,7 @@ export default function Overview() {
               I build LLM systems that run in production, not in notebooks.
             </p>
             <p className="font-mono-ui text-[12px] md:text-[13px] text-[#6B7280] dark:text-[#9AA1B2] mt-2">
-              {personalInfo.location} · Agent &amp; Prompt Engineer @ Shopee ·{" "}
+              {personalInfo.location} ·{" "}
               <a href={`mailto:${personalInfo.email}`} className={a}>
                 {personalInfo.email}
               </a>

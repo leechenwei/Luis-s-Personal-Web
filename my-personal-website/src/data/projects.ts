@@ -36,7 +36,7 @@ export const personalInfo = {
   name: "Lee Chen Wei",
   alias: "Luis",
   title: "Applied AI Engineer",
-  subtitle: "Agent & Prompt Engineer @ Shopee Malaysia",
+  subtitle: "Production LLM systems",
   location: "Selangor, Malaysia",
   email: "LuisLCW02@gmail.com",
   phone: "+60 16-219 3255",
@@ -44,7 +44,7 @@ export const personalInfo = {
   github: "https://github.com/leechenwei",
   linkedin: "https://www.linkedin.com/in/luislcw02/",
   resumeUrl: "/Lee_Chen_Wei_Resume.pdf",
-  bio: "I'm an Applied AI Engineer building production LLM-powered systems — currently Agent & Prompt Engineer at Shopee Malaysia. I deployed a public Self-Evaluating Agentic RAG and shipped a multi-channel AI assistant with identity-scoped vector memory at Inside Advisory — turning agentic retrieval, automation, and full-stack engineering into tools that businesses use daily. Computer Science (AI) graduate from University of Malaya.",
+  bio: "I'm an Applied AI Engineer building production LLM-powered systems. I deployed a public Self-Evaluating Agentic RAG and shipped a multi-channel AI assistant with identity-scoped vector memory at Inside Advisory — turning agentic retrieval, automation, and full-stack engineering into tools that businesses use daily. Computer Science (AI) graduate from University of Malaya.",
   education: {
     university: "University of Malaya",
     degree: "Bachelor of Computer Science (Artificial Intelligence)",
@@ -348,16 +348,6 @@ export const projects: Project[] = [
 ];
 
 export const experiences: Experience[] = [
-  {
-    company: "Shopee Malaysia",
-    role: "Agent & Prompt Engineer",
-    period: "Sept 2026 — Present",
-    location: "Kuala Lumpur, Malaysia",
-    description: [
-      "Build and tune LLM agents and prompt pipelines for production Shopee systems",
-    ],
-    side: "right",
-  },
   {
     company: "Inside Advisory Sdn Bhd",
     role: "Full-stack Developer & AI Engineer",

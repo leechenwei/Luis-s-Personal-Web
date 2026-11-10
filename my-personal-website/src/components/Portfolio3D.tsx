@@ -793,7 +793,7 @@ export default function Portfolio3D() {
         map: makePanelTexture({
           chip: "CONTACT",
           title: "Let's Build Something Together",
-          subtitle: "Agent & Prompt Engineer @ Shopee Malaysia",
+          subtitle: "Production LLM systems · Selangor, Malaysia",
           lines: [
             `• ${personalInfo.email}`,
             `• ${personalInfo.phone} (WhatsApp)`,

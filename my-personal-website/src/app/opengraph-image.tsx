@@ -105,7 +105,7 @@ export default function OGImage() {
             }}
           />
           <span style={{ color: "#0E7C66" }}>
-            Agent &amp; Prompt Engineer @ Shopee Malaysia
+            building production LLM systems
           </span>
         </div>
 
