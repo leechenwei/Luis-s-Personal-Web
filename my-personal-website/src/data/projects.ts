@@ -15,6 +15,8 @@ export interface Project {
   metrics?: string[];
   // Visual proof: screenshots or architecture diagrams shown in a lightbox.
   media?: { src: string; alt: string }[];
+  // System no longer running in production.
+  retired?: boolean;
 }
 
 export interface Experience {
@@ -216,6 +218,7 @@ export const projects: Project[] = [
     ],
     category: "ai",
     type: "company",
+    retired: true,
     media: [{ src: "/media/wa-live.jpg", alt: "Live WA Analyzer dashboard — lead funnel, score distribution, message volume and lead sources" }, { src: "/media/diagram-leadintel.jpg", alt: "Architecture — Evolution API webhooks, Whisper transcription, LLM lead scoring, Supabase, CRM sync" }],
     icon: "Bot",
   },
@@ -234,6 +237,7 @@ export const projects: Project[] = [
     ],
     category: "ai",
     type: "company",
+    retired: true,
     media: [
       { src: "/media/ia-wa-relay.jpg", alt: "Inside Assistant relaying updates between teammates over WhatsApp — forwarding a staging release note and returning the reply '— via Inside Assistant' (names and client systems redacted)" },
       { src: "/media/diagram-assistant.jpg", alt: "Architecture — WhatsApp/Web/Lark channels, unified gateway, agent core with pgvector identity-scoped memory" },
@@ -288,6 +292,7 @@ export const projects: Project[] = [
     ],
     category: "fullstack",
     type: "company",
+    retired: true,
     media: [
       { src: "/media/edu-classes.jpg", alt: "Classes admin — schedule templates with live device/room capacity ratios per class (coach names redacted)" },
       { src: "/media/edu-workshops.jpg", alt: "Workshops module — one-day workshop management with registrations and fees" },

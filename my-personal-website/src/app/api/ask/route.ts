@@ -68,6 +68,7 @@ function buildChunks(): Chunk[] {
         `Tech: ${p.tech.join(", ")}.`,
         ...p.highlights.map((h) => `- ${h}`),
         ...(p.metrics ? [`Metrics: ${p.metrics.join("; ")}`] : []),
+        ...(p.retired ? ["Status: retired — no longer running in production."] : []),
         p.link ? `Repo: ${p.link}` : "",
         p.demo ? `Live demo: ${p.demo}` : "",
       ]
@@ -161,7 +162,7 @@ export async function GET() {
       chunking: "section-level (1 chunk per section / project)",
       retrieval: "lexical BM25-style, saturating tf + title boost",
       topK: 4,
-      model: "gemini-2.5-flash",
+      model: "gemini-flash-latest",
     },
     files: CHUNKS.map((c) => ({
       source: c.source,
@@ -246,7 +247,8 @@ SOURCES:
 ${contextBlock}`;
 
   const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    // ponytail: "-latest" alias self-heals when Google retires a model; pin gemini-3.8-flash if output quality drifts
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
     {
       method: "POST",
       headers: {

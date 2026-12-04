@@ -10,6 +10,7 @@ import type { Project } from "@/data/projects";
    so every row states its runtime status like a systems board. */
 
 function status(p: Project): { dot: string; label: string; live: boolean } {
+  if (p.retired) return { dot: "◌", label: "retired", live: false };
   if (p.demo) return { dot: "●", label: "live — public demo", live: true };
   if (p.type === "company") return { dot: "●", label: "in production", live: true };
   return { dot: "◐", label: "built & delivered", live: false };
