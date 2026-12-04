@@ -59,6 +59,10 @@ export default function Overview() {
             </p>
             <p className="font-mono-ui text-[12px] md:text-[13px] text-[#6B7280] dark:text-[#9AA1B2] mt-2">
               {personalInfo.location} ·{" "}
+              <span className="text-[#0E7C66] dark:text-[#37D3A8]">
+                ● open to work
+              </span>{" "}
+              ·{" "}
               <a href={`mailto:${personalInfo.email}`} className={a}>
                 {personalInfo.email}
               </a>

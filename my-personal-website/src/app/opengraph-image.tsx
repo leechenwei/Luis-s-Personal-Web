@@ -105,7 +105,7 @@ export default function OGImage() {
             }}
           />
           <span style={{ color: "#0E7C66" }}>
-            building production LLM systems
+            open to work
           </span>
         </div>
 
