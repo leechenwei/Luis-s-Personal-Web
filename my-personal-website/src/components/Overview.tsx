@@ -12,7 +12,7 @@ const a = "text-[#2456F0] dark:text-[#7C97FF] underline underline-offset-[3px] d
 
 const STATS = [
   { v: "1+ yr", l: "building production AI (+6 mo Dell internship)" },
-  { v: "11", l: "systems live — businesses pay for six" },
+  { v: "11", l: "systems shipped to production — businesses pay for six" },
   { v: "RM5k", l: "monthly recurring revenue delivered" },
   { v: "8–10", l: "daily users on my AI assistant" },
 ];
@@ -28,7 +28,7 @@ const FLAGSHIPS = [
   {
     n: "02",
     title: "Inside Assistant",
-    line: "one AI on WhatsApp, Web and Lark with per-person vector memory — my team uses it daily",
+    line: "one AI on WhatsApp, Web and Lark with per-person vector memory — my team used it daily",
     anchor: "#project-enterprise-ai-assistant",
     cta: { label: "jump to project ↓", href: "#project-enterprise-ai-assistant", external: false },
   },
@@ -181,9 +181,9 @@ export default function Overview() {
         {/* Gateway */}
         <div className="mt-8 md:mt-10 pt-4 border-t border-[#E5E4E0] dark:border-[#252A36]">
           <p className="text-[13px] md:text-sm text-[#6B7280] dark:text-[#9AA1B2]">
-            That was the 10-second version. Below: 11 projects with screenshots
-            and architecture diagrams, an AI that answers questions about me
-            with citations — and a 3D world you can walk.
+            That was the 10-second version. Below: 8 live projects with
+            screenshots and architecture diagrams, an AI that answers questions
+            about me with citations — and a 3D world you can walk.
           </p>
           <div className="mt-3.5 flex flex-wrap gap-2 md:gap-2.5">
             <Magnetic>
