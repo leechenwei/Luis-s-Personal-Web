@@ -12,7 +12,7 @@ const a = "text-[#2456F0] dark:text-[#7C97FF] underline underline-offset-[3px] d
 
 const STATS = [
   { v: "1+ yr", l: "building production AI (+6 mo Dell internship)" },
-  { v: "11", l: "systems shipped to production — businesses pay for six" },
+  { v: "11", l: "systems shipped to production (businesses pay for six)" },
   { v: "RM5k", l: "monthly recurring revenue delivered" },
   { v: "8–10", l: "daily users on my AI assistant" },
 ];
@@ -28,7 +28,7 @@ const FLAGSHIPS = [
   {
     n: "02",
     title: "Inside Assistant",
-    line: "one AI on WhatsApp, Web and Lark with per-person vector memory — my team used it daily",
+    line: "one AI on WhatsApp, Web and Lark with per-person vector memory, used daily by my team",
     anchor: "#project-enterprise-ai-assistant",
     cta: { label: "jump to project ↓", href: "#project-enterprise-ai-assistant", external: false },
   },
@@ -54,7 +54,7 @@ export default function Overview() {
               <span className="text-[#2456F0] dark:text-[#7C97FF]">(Luis)</span>
             </h1>
             <p className="mt-3 text-base md:text-lg text-[#1A1D23] dark:text-[#F2F3F7]">
-              <strong className="font-semibold">Applied AI Engineer</strong> —
+              <strong className="font-semibold">Applied AI Engineer</strong>.
               I build LLM systems that run in production, not in notebooks.
             </p>
             <p className="font-mono-ui text-[12px] md:text-[13px] text-[#6B7280] dark:text-[#9AA1B2] mt-2">
@@ -183,7 +183,7 @@ export default function Overview() {
           <p className="text-[13px] md:text-sm text-[#6B7280] dark:text-[#9AA1B2]">
             That was the 10-second version. Below: 8 live projects with
             screenshots and architecture diagrams, an AI that answers questions
-            about me with citations — and a 3D world you can walk.
+            about me with citations, and a 3D world you can walk.
           </p>
           <div className="mt-3.5 flex flex-wrap gap-2 md:gap-2.5">
             <Magnetic>

@@ -32,6 +32,9 @@ export default function Awards() {
                   {edu.university}
                 </h3>
                 <p className="text-sm text-[#6B7280] dark:text-[#9AA1B2] mt-0.5">{edu.degree}</p>
+                <p className="text-sm font-medium text-[#0E7C66] dark:text-[#37D3A8] mt-0.5">
+                  {edu.honours}
+                </p>
               </div>
             </div>
             <div className="mt-4 font-mono-ui text-[12px] text-[#6B7280] dark:text-[#9AA1B2] space-y-1">
@@ -50,6 +53,10 @@ export default function Awards() {
               <span className="text-[#D1D5DB] dark:text-[#3A4152]">{"   ·   "}</span>
               <a href={edu.diplomaUrl} target="_blank" rel="noopener noreferrer" className={a}>
                 diploma ↗
+              </a>
+              <span className="text-[#D1D5DB] dark:text-[#3A4152]">{"   ·   "}</span>
+              <a href={edu.certUrl} target="_blank" rel="noopener noreferrer" className={a}>
+                degree cert ↗
               </a>
             </p>
             <p className="mt-4 text-[13px] text-[#6B7280] dark:text-[#9AA1B2]">

@@ -46,15 +46,17 @@ export const personalInfo = {
   github: "https://github.com/leechenwei",
   linkedin: "https://www.linkedin.com/in/luislcw02/",
   resumeUrl: "/Lee_Chen_Wei_Resume.pdf",
-  bio: "I'm an Applied AI Engineer building production LLM-powered systems. I deployed a public Self-Evaluating Agentic RAG and shipped a multi-channel AI assistant with identity-scoped vector memory at Inside Advisory — turning agentic retrieval, automation, and full-stack engineering into tools that businesses use daily. Computer Science (AI) graduate from University of Malaya. Open to Applied AI Engineer roles.",
+  bio: "I'm an Applied AI Engineer building production LLM-powered systems. I deployed a public Self-Evaluating Agentic RAG and shipped a multi-channel AI assistant with identity-scoped vector memory at Inside Advisory. I turn agentic retrieval, automation, and full-stack engineering into tools that businesses use daily. Computer Science (AI) graduate from University of Malaya, with Distinction. Open to Applied AI Engineer roles.",
   education: {
     university: "University of Malaya",
     degree: "Bachelor of Computer Science (Artificial Intelligence)",
+    honours: "Pass with Honours (With Distinction)",
     period: "Oct 2022 — March 2026",
     cgpa: "3.80 / 4.00",
     location: "Kuala Lumpur, Malaysia",
     transcriptUrl: "/UM_Transcript_ChenWei.pdf",
     diplomaUrl: "/Diploma_Certificate.pdf",
+    certUrl: "/UM_Degree_Certificate.pdf",
   },
   languages: ["Mandarin", "English", "Bahasa Melayu"],
 };
@@ -65,7 +67,7 @@ export const projects: Project[] = [
     title: "Self-Evaluating Agentic RAG",
     tagline: "RAG chatbot with a built-in evaluation workflow",
     description:
-      "A production-shaped RAG chatbot where users curate a golden Q&A dataset, run regression-style evaluations on demand, and track metric deltas across config changes — turning 'is the chatbot still accurate?' into a number you can graph.",
+      "A production-shaped RAG chatbot where users curate a golden Q&A dataset, run regression-style evaluations on demand, and track metric deltas across config changes. It turns 'is the chatbot still accurate?' into a number you can graph.",
     tech: [
       "Python",
       "Streamlit",
@@ -75,14 +77,14 @@ export const projects: Project[] = [
       "BM25 + Reranker",
     ],
     highlights: [
-      "Hybrid retrieval — dense (ChromaDB + MiniLM) + BM25, fused via Reciprocal Rank Fusion, reranked with a BGE cross-encoder",
-      "Agentic loop with function-calling: the LLM decides when to retrieve, rewrite, or honestly refuse — orchestrated via a LangGraph StateGraph",
+      "Hybrid retrieval: dense (ChromaDB + MiniLM) plus BM25, fused via Reciprocal Rank Fusion, reranked with a BGE cross-encoder",
+      "Agentic loop with function-calling: the LLM decides when to retrieve, rewrite, or honestly refuse, orchestrated through a LangGraph StateGraph",
       "User-curated golden dataset with live Hit@k, MRR, keyword and refusal-accuracy metrics",
       "Per-session multi-tenant isolation, bring-your-own-key, and zero server-side persistence",
     ],
     category: "ai",
     type: "personal",
-    media: [{ src: "/media/rag-demo.jpg", alt: "Live Streamlit demo — chat, knowledge base, eval dataset and run-evaluation tabs" }],
+    media: [{ src: "/media/rag-demo.jpg", alt: "Live Streamlit demo: chat, knowledge base, eval dataset and run-evaluation tabs" }],
     metrics: ["Hit@k / MRR / refusal-accuracy evals built-in", "Public BYOK demo"],
     icon: "BrainCircuit",
     link: "https://github.com/leechenwei/Agentic-RAG",
@@ -129,15 +131,15 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     highlights: [
-      "First-person 3D light bridge — mirror floor, reactive exhibit panels, synthesized WebAudio ambience, zero assets",
+      "First-person 3D light bridge with a mirror floor, reactive exhibit panels, synthesized WebAudio ambience, zero assets",
       "Mini-RAG chat: section-level chunks, BM25-style retrieval, top-4 grounding, clickable [n] citations",
-      "Live visitor ticker — city-level geo from edge headers, capped self-cleaning Redis list",
+      "Live visitor ticker with city-level geo from edge headers and a capped self-cleaning Redis list",
       "Generated OG image, sitemap, and structured metadata for clean sharing",
     ],
     category: "fullstack",
     type: "personal",
     media: [
-      { src: "/media/world-3d.jpg", alt: "The 3D world — a neon light bridge in space with exhibit panels and mirror floor" },
+      { src: "/media/world-3d.jpg", alt: "The 3D world: a neon light bridge in space with exhibit panels and mirror floor" },
       { src: "/media/ask-ai.jpg", alt: "Ask AI assistant answering with numbered citations, retrieved sources, and the live visitor ticker" },
       { src: "/media/site-hero.jpg", alt: "Portfolio hero section" },
     ],
@@ -150,7 +152,7 @@ export const projects: Project[] = [
     title: "Life System",
     tagline: "Personal money OS with an integrated Malaysia payslip module",
     description:
-      "A single-user money + life tracker PWA — net worth, 2-tap expense entry with receipt OCR, goals, an emergency-buffer engine that flags idle surplus to invest, and a Gemini AI advisor over the full financial snapshot. The former standalone Malaysia Payslip System now lives inside it: issuing an SSM payslip can auto-log the income transaction with the PDF attached as proof.",
+      "A single-user money and life tracker PWA: net worth, 2-tap expense entry with receipt OCR, goals, an emergency-buffer engine that flags idle surplus to invest, and a Gemini AI advisor over the full financial snapshot. The former standalone Malaysia Payslip System now lives inside it: issuing an SSM payslip can auto-log the income transaction with the PDF attached as proof.",
     tech: [
       "Next.js 16",
       "React 19",
@@ -160,14 +162,14 @@ export const projects: Project[] = [
       "@react-pdf/renderer",
     ],
     highlights: [
-      "Integrated payslip module — EPF/SOCSO/EIS engine on 2024 KWSP/PERKESO rates, PDF payslips stored with signed URLs, linked to income transactions as loan-ready proof",
+      "Integrated payslip module: EPF/SOCSO/EIS engine on 2024 KWSP/PERKESO rates, PDF payslips stored with signed URLs, linked to income transactions as loan-ready proof",
       "Gemini AI advisor reasoning over a structured snapshot: net worth, monthly flows, goals, and the buffer/surplus plan",
       "Bank-app-grade privacy: Face ID (WebAuthn) lock, app-switcher privacy shield, hide-amounts toggle",
-      "Receipt OCR prefill, in-app calculator keypad, soft-delete undo — installed as an iPhone PWA",
+      "Receipt OCR prefill, in-app calculator keypad, soft-delete undo. Installed as an iPhone PWA",
     ],
     category: "fullstack",
     type: "personal",
-    media: [{ src: "/media/life-home.jpg", alt: "Home dashboard — net worth, monthly flows, buffer status, goals and recent transactions (amounts redacted)" }, { src: "/media/life-payslip.jpg", alt: "Integrated payslip module — company setup, employees, EPF/SOCSO/EIS generate form with optional income logging" }],
+    media: [{ src: "/media/life-home.jpg", alt: "Home dashboard: net worth, monthly flows, buffer status, goals and recent transactions (amounts redacted)" }, { src: "/media/life-payslip.jpg", alt: "Integrated payslip module: company setup, employees, EPF/SOCSO/EIS generate form with optional income logging" }],
     metrics: ["EPF/SOCSO/EIS auto-calc", "Payslip → income proof link"],
     icon: "Banknote",
   },
@@ -176,7 +178,7 @@ export const projects: Project[] = [
     title: "XIN JIN Invoice",
     tagline: "Offline desktop invoice generator for a real business",
     description:
-      "A 100% offline Electron desktop app built for a non-technical end user — one-click invoicing with client/item autocomplete, auto-calculated totals, print/PDF export, and searchable history, all backed by local SQLite (no accounts, no cloud, no fees).",
+      "A 100% offline Electron desktop app built for a non-technical end user: one-click invoicing with client/item autocomplete, auto-calculated totals, print/PDF export, and searchable history, all backed by local SQLite (no accounts, no cloud, no fees).",
     tech: [
       "Electron",
       "React",
@@ -186,14 +188,14 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     highlights: [
-      "Fully offline — local SQLite storage at the OS-standard user-data path",
+      "Fully offline, with local SQLite storage at the OS-standard user-data path",
       "Typed IPC bridge isolating the SQL layer from the React renderer",
       "Autocomplete for clients and items with live total calculation",
       "One-click print or PDF export with searchable invoice history",
     ],
     category: "fullstack",
     type: "personal",
-    media: [{ src: "/media/xinjin.jpg", alt: "WYSIWYG invoice editor — type directly onto the printed layout, auto-numbering, one-click Save PDF / Print (business details redacted)" }],
+    media: [{ src: "/media/xinjin.jpg", alt: "WYSIWYG invoice editor: type directly onto the printed layout, auto-numbering, one-click Save PDF / Print (business details redacted)" }],
     icon: "ReceiptText",
   },
   {
@@ -201,7 +203,7 @@ export const projects: Project[] = [
     title: "AI Conversational Lead Intelligence",
     tagline: "AI-powered lead scoring from messaging conversations",
     description:
-      "Built an end-to-end platform that captures business conversations via webhook, transcribes voice messages with AI, scores leads using Claude AI analysis, and syncs insights to CRM — processing thousands of conversations in real-time.",
+      "Built an end-to-end platform that captures business conversations via webhook, transcribes voice messages with AI, scores leads using Claude AI analysis, and syncs insights to CRM. It processed thousands of conversations in real time.",
     tech: [
       "Next.js",
       "Claude AI",
@@ -219,7 +221,7 @@ export const projects: Project[] = [
     category: "ai",
     type: "company",
     retired: true,
-    media: [{ src: "/media/wa-live.jpg", alt: "Live WA Analyzer dashboard — lead funnel, score distribution, message volume and lead sources" }, { src: "/media/diagram-leadintel.jpg", alt: "Architecture — Evolution API webhooks, Whisper transcription, LLM lead scoring, Supabase, CRM sync" }],
+    media: [{ src: "/media/wa-live.jpg", alt: "Live WA Analyzer dashboard: lead funnel, score distribution, message volume and lead sources" }, { src: "/media/diagram-leadintel.jpg", alt: "Architecture: Evolution API webhooks, Whisper transcription, LLM lead scoring, Supabase, CRM sync" }],
     icon: "Bot",
   },
   {
@@ -239,8 +241,8 @@ export const projects: Project[] = [
     type: "company",
     retired: true,
     media: [
-      { src: "/media/ia-wa-relay.jpg", alt: "Inside Assistant relaying updates between teammates over WhatsApp — forwarding a staging release note and returning the reply '— via Inside Assistant' (names and client systems redacted)" },
-      { src: "/media/diagram-assistant.jpg", alt: "Architecture — WhatsApp/Web/Lark channels, unified gateway, agent core with pgvector identity-scoped memory" },
+      { src: "/media/ia-wa-relay.jpg", alt: "Inside Assistant relaying updates between teammates over WhatsApp: forwarding a staging release note and returning the reply '— via Inside Assistant' (names and client systems redacted)" },
+      { src: "/media/diagram-assistant.jpg", alt: "Architecture: WhatsApp/Web/Lark channels, unified gateway, agent core with pgvector identity-scoped memory" },
     ],
     metrics: ["8\u201310 daily internal users", "3 channels"],
     icon: "Bot",
@@ -267,7 +269,7 @@ export const projects: Project[] = [
     ],
     category: "enterprise",
     type: "company",
-    media: [{ src: "/media/docugenius.jpg", alt: "DocuGenius template editor — drag-and-drop PDF quotation template with dynamic fields, loop table, and live property panel (client details redacted)" }],
+    media: [{ src: "/media/docugenius.jpg", alt: "DocuGenius template editor: drag-and-drop PDF quotation template with dynamic fields, loop table, and live property panel (client details redacted)" }],
     icon: "FileText",
   },
   {
@@ -275,7 +277,7 @@ export const projects: Project[] = [
     title: "Education Management Platform",
     tagline: "Full-stack system for a 150+ student coding academy",
     description:
-      "Designed and built a complete management system for a coding academy — handling student enrollment, coach scheduling, attendance tracking, billing, and replacement credit workflows.",
+      "Designed and built a complete management system for a coding academy: student enrollment, coach scheduling, attendance tracking, billing, and replacement credit workflows.",
     tech: [
       "Next.js",
       "Supabase",
@@ -294,8 +296,8 @@ export const projects: Project[] = [
     type: "company",
     retired: true,
     media: [
-      { src: "/media/edu-classes.jpg", alt: "Classes admin — schedule templates with live device/room capacity ratios per class (coach names redacted)" },
-      { src: "/media/edu-workshops.jpg", alt: "Workshops module — one-day workshop management with registrations and fees" },
+      { src: "/media/edu-classes.jpg", alt: "Classes admin: schedule templates with live device/room capacity ratios per class (coach names redacted)" },
+      { src: "/media/edu-workshops.jpg", alt: "Workshops module: one-day workshop management with registrations and fees" },
     ],
     metrics: ["150+ students", "E2E tested"],
     icon: "GraduationCap",
@@ -305,7 +307,7 @@ export const projects: Project[] = [
     title: "Manufacturing Resource Planning",
     tagline: "Steel manufacturing ERP with FIFO inventory tracking",
     description:
-      "Built a manufacturing ERP system for steel processing — tracking coil inventory, cutting operations, job sheets, and cost optimization with FIFO distribution logic and multi-language support.",
+      "Built a manufacturing ERP system for steel processing. It tracks coil inventory, cutting operations, job sheets, and cost optimization with FIFO distribution logic and multi-language support.",
     tech: [
       "Next.js",
       "Supabase",
@@ -322,7 +324,7 @@ export const projects: Project[] = [
     ],
     category: "enterprise",
     type: "company",
-    media: [{ src: "/media/erp-live.jpg", alt: "Live executive dashboard — material cost, job cost, waste and inventory KPIs (client identity redacted)" }, { src: "/media/diagram-erp.jpg", alt: "Architecture — QR-driven coil intake, cutting sessions, FIFO distribution engine, RLS-secured inventory" }],
+    media: [{ src: "/media/erp-live.jpg", alt: "Live executive dashboard: material cost, job cost, waste and inventory KPIs (client identity redacted)" }, { src: "/media/diagram-erp.jpg", alt: "Architecture: QR-driven coil intake, cutting sessions, FIFO distribution engine, RLS-secured inventory" }],
     icon: "Factory",
   },
   {
@@ -330,7 +332,7 @@ export const projects: Project[] = [
     title: "Real-time Event Ticketing PWA",
     tagline: "QR-based check-in with live analytics dashboard",
     description:
-      "Created a progressive web app for event ticketing — featuring QR code generation and scanning, real-time check-in tracking, analytics dashboard, and offline capability for venue use.",
+      "Created a progressive web app for event ticketing, with QR code generation and scanning, real-time check-in tracking, an analytics dashboard, and offline capability for venue use.",
     tech: [
       "Next.js",
       "Supabase",
@@ -347,7 +349,7 @@ export const projects: Project[] = [
     ],
     category: "fullstack",
     type: "company",
-    media: [{ src: "/media/ticketing-live.jpg", alt: "Live admin dashboard — 7 events, 303 registrations, 255 check-ins with per-event session tags (client branding redacted)" }],
+    media: [{ src: "/media/ticketing-live.jpg", alt: "Live admin dashboard: 7 events, 303 registrations, 255 check-ins with per-event session tags (client branding redacted)" }],
     icon: "Ticket",
   },
 ];
@@ -359,11 +361,11 @@ export const experiences: Experience[] = [
     period: "Aug 2025 — Present",
     location: "Puchong, Malaysia",
     description: [
-      "Built 'Inside Assistant' — a production multi-channel AI system (WhatsApp / Web / Lark) on Next.js with identity-scoped vector memory using Supabase pgvector and OpenAI text-embedding-3-small; migrated the LLM backend from a self-hosted Claude proxy to BytePlus for cost efficiency, serving 8–10 internal users",
-      "Prototyped 'AI Conversational Lead Intelligence' — a real-time WhatsApp webhook pipeline with multi-criteria LLM-based lead scoring and Groq Whisper voice/image transcription for CRM intelligence",
-      "Delivered 3 client SaaS apps end-to-end on Next.js + Supabase (RM5k MRR) across AV/IoT, steel manufacturing, and education — an ERP with 10+ modules (20 daily users), a FIFO manufacturing system with QR-driven cutting operations, and a coding-school platform; also automated P&L / balance-sheet pipelines with n8n and Node/Express plus a live dashboard",
-      "Maintain 3 pre-existing production SaaS systems (pest control, fire safety, concrete manufacturing) — bug fixes, feature requests, user support, and performance triage across TypeScript / Node.js codebases",
-      "Since Feb 2026, continue the engagement as an outsource-based contractor — building and maintaining the same client applications",
+      "Built 'Inside Assistant', a production multi-channel AI system (WhatsApp / Web / Lark) on Next.js with identity-scoped vector memory using Supabase pgvector and OpenAI text-embedding-3-small; migrated the LLM backend from a self-hosted Claude proxy to BytePlus for cost efficiency, serving 8–10 internal users",
+      "Prototyped 'AI Conversational Lead Intelligence', a real-time WhatsApp webhook pipeline with multi-criteria LLM-based lead scoring and Groq Whisper voice/image transcription for CRM intelligence",
+      "Delivered 3 client SaaS apps end-to-end on Next.js + Supabase (RM5k MRR) across AV/IoT, steel manufacturing, and education: an ERP with 10+ modules (20 daily users), a FIFO manufacturing system with QR-driven cutting operations, and a coding-school platform; also automated P&L / balance-sheet pipelines with n8n and Node/Express plus a live dashboard",
+      "Maintain 3 pre-existing production SaaS systems (pest control, fire safety, concrete manufacturing): bug fixes, feature requests, user support, and performance triage across TypeScript / Node.js codebases",
+      "Since Feb 2026, continue the engagement as an outsource-based contractor, building and maintaining the same client applications",
     ],
     side: "right",
   },

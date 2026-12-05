@@ -44,7 +44,7 @@ function buildChunks(): Chunk[] {
   chunks.push({
     source: "education.md",
     title: "Education",
-    text: `${edu.university} — ${edu.degree}, ${edu.period}, CGPA ${edu.cgpa}, ${edu.location}. 6× Dean's List. Transcript and diploma certificate available on the site.`,
+    text: `${edu.university}, ${edu.degree}, ${edu.period}, CGPA ${edu.cgpa}, ${edu.location}. Graduated ${edu.honours}, the first-class equivalent at UM. 6× Dean's List. Transcript, diploma and degree certificate available on the site.`,
   });
 
   for (const e of experiences) {
