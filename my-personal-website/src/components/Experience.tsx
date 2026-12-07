@@ -31,7 +31,14 @@ export default function Experience() {
                     key={i}
                     className="text-[13px] md:text-sm leading-relaxed text-[#374151] dark:text-[#C3C8D4] pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#6B7280] dark:before:text-[#7A8194]"
                   >
-                    {d}
+                    {/* **text** in the data marks a phrase to bold for skimmers */}
+                    {d.split(/\*\*(.+?)\*\*/).map((part, k) =>
+                      k % 2 ? (
+                        <strong key={k} className="font-semibold text-[#1A1D23] dark:text-[#F2F3F7]">{part}</strong>
+                      ) : (
+                        part
+                      )
+                    )}
                   </li>
                 ))}
               </ul>

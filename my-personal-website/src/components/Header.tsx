@@ -19,27 +19,24 @@ export default function Header() {
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id);
-        }
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    // Contact is too short to reach the middle band, so the page bottom counts as Contact.
+    // Active = last section whose top has passed 40% of the viewport, so short
+    // sections (Education) can't be skipped. The page bottom always means Contact,
+    // which is too short to ever reach that line.
     const onScroll = () => {
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
-        setActive(SECTIONS[SECTIONS.length - 1].id);
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let current = SECTIONS[0].id;
+      for (const { id } of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) current = id;
+      }
+      setActive(atBottom ? SECTIONS[SECTIONS.length - 1].id : current);
     };
+    onScroll();
     addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
     return () => {
-      observer.disconnect();
       removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
     };
   }, []);
 

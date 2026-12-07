@@ -159,7 +159,14 @@ export default function ProjectCard({ project }: { project: Project }) {
               key={i}
               className="text-[13px] leading-relaxed text-[#374151] dark:text-[#C3C8D4] pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#D1D5DB] dark:before:text-[#3A4152]"
             >
-              {h}
+              {/* **text** in the data marks a phrase to bold for skimmers */}
+              {h.split(/\*\*(.+?)\*\*/).map((part, k) =>
+                k % 2 ? (
+                  <strong key={k} className="font-semibold text-[#1A1D23] dark:text-[#F2F3F7]">{part}</strong>
+                ) : (
+                  part
+                )
+              )}
             </li>
           ))}
         </ul>

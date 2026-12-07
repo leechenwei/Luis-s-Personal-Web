@@ -53,7 +53,7 @@ function buildChunks(): Chunk[] {
       title: `${e.company} — ${e.role}`,
       text: [
         `${e.company}, ${e.role} (${e.period}, ${e.location}).`,
-        ...e.description.map((d) => `- ${d}`),
+        ...e.description.map((d) => `- ${d.replace(/\*\*/g, "")}`),
       ].join("\n"),
     });
   }
@@ -66,7 +66,7 @@ function buildChunks(): Chunk[] {
         `${p.title} — ${p.tagline}. (${p.type} project, category ${p.category})`,
         p.description,
         `Tech: ${p.tech.join(", ")}.`,
-        ...p.highlights.map((h) => `- ${h}`),
+        ...p.highlights.map((h) => `- ${h.replace(/\*\*/g, "")}`),
         ...(p.metrics ? [`Metrics: ${p.metrics.join("; ")}`] : []),
         ...(p.retired ? ["Status: retired — no longer running in production."] : []),
         p.link ? `Repo: ${p.link}` : "",
