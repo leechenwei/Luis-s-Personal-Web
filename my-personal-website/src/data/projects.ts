@@ -11,6 +11,8 @@ export interface Project {
   icon: string;
   link?: string;
   demo?: string;
+  // Long-form write-up on this site.
+  caseStudy?: string;
   // Short measurable-outcome chips ("86.8% intent F1") — only real numbers.
   metrics?: string[];
   // Visual proof: screenshots or architecture diagrams shown in a lightbox.
@@ -89,6 +91,7 @@ export const projects: Project[] = [
     icon: "BrainCircuit",
     link: "https://github.com/leechenwei/Agentic-RAG",
     demo: "https://chenwei-rag.streamlit.app/",
+    caseStudy: "/projects/agentic-rag",
   },
   {
     id: "dialogue-system-fyp",
@@ -119,28 +122,26 @@ export const projects: Project[] = [
   {
     id: "this-portfolio",
     title: "This Portfolio Itself",
-    tagline: "3D walkable world, cited mini-RAG assistant, live visitor feed",
+    tagline: "3D walkable world and a cited mini-RAG assistant",
     description:
-      "The site you're on: a Next.js portfolio with a first-person Three.js world floating in space, an embedded mini-RAG assistant that answers with citations from 18 grounded sources, and a real-time public visitor ticker backed by Upstash Redis.",
+      "The site you're on: a Next.js portfolio with a first-person Three.js world floating in space, an embedded mini-RAG assistant that answers with citations from 18 grounded sources.",
     tech: [
       "Next.js",
       "Three.js",
       "Gemini",
-      "Upstash Redis",
       "Framer Motion",
       "Tailwind CSS",
     ],
     highlights: [
       "First-person 3D light bridge with a mirror floor, reactive exhibit panels, synthesized WebAudio ambience, zero assets",
       "Mini-RAG chat: section-level chunks, BM25-style retrieval, top-4 grounding, clickable [n] citations",
-      "Live visitor ticker with city-level geo from edge headers and a capped self-cleaning Redis list",
       "Generated OG image, sitemap, and structured metadata for clean sharing",
     ],
     category: "fullstack",
     type: "personal",
     media: [
       { src: "/media/world-3d.jpg", alt: "The 3D world: a neon light bridge in space with exhibit panels and mirror floor" },
-      { src: "/media/ask-ai.jpg", alt: "Ask AI assistant answering with numbered citations, retrieved sources, and the live visitor ticker" },
+      { src: "/media/ask-ai.jpg", alt: "Ask AI assistant answering with numbered citations, and retrieved sources" },
       { src: "/media/site-hero.jpg", alt: "Portfolio hero section" },
     ],
     icon: "Sparkles",

@@ -16,7 +16,7 @@ export default function Awards() {
           <h2 className="section-title">Education</h2>
           <div className="mt-3 border-t border-[#1A1D23] dark:border-[#8B93A7] pt-5">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-lg bg-white dark:bg-[#161A24] border border-[#E5E4E0] dark:border-[#252A36] p-1.5 flex items-center justify-center shrink-0">
+              <div className="w-14 h-14 rounded-lg bg-white border border-[#E5E4E0] dark:border-transparent p-1.5 flex items-center justify-center shrink-0">
                 <Image
                   src="/images/um-logo.png"
                   alt="University of Malaya"

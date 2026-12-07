@@ -31,7 +31,16 @@ export default function Header() {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
-    return () => observer.disconnect();
+    // Contact is too short to reach the middle band, so the page bottom counts as Contact.
+    const onScroll = () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+        setActive(SECTIONS[SECTIONS.length - 1].id);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const toggle = () => {

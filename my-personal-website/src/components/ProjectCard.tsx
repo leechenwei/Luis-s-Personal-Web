@@ -205,6 +205,14 @@ export default function ProjectCard({ project }: { project: Project }) {
         {/* Links */}
         {(project.link || project.demo) && (
           <p className="mt-3.5 font-mono-ui text-[12px]">
+            {project.caseStudy && (
+              <>
+                <a href={project.caseStudy} className="text-[#2456F0] dark:text-[#7C97FF] underline underline-offset-[3px] decoration-[#2456F0]/30 dark:decoration-[#7C97FF]/40 hover:decoration-[#2456F0] dark:hover:decoration-[#7C97FF]">
+                  read case study →
+                </a>
+                <span className="text-[#D1D5DB] dark:text-[#3A4152]">{"   ·   "}</span>
+              </>
+            )}
             {project.demo && (
               <a
                 href={project.demo}

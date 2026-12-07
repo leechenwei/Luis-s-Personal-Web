@@ -11,7 +11,7 @@ const FLAGSHIPS = [
   {
     title: "Self-Evaluating Agentic RAG",
     line: "a chatbot that scores its own answers after every change I make (Hit@k, MRR)",
-    anchor: "#project-self-evaluating-rag",
+    anchor: "/projects/agentic-rag",
     cta: { label: "open live demo ↗", href: "https://chenwei-rag.streamlit.app/", external: true },
   },
   {

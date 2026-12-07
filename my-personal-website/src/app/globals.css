@@ -60,6 +60,7 @@
   .font-mono-ui {
     font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, Consolas,
       monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   .section-title {
@@ -95,7 +96,15 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Micro-polish */
+/* Micro-polish: browser surfaces in the palette */
+html {
+  caret-color: #2456f0;
+  accent-color: #2456f0;
+}
+.dark {
+  caret-color: #7c97ff;
+  accent-color: #7c97ff;
+}
 ::selection {
   background: rgba(36, 86, 240, 0.18);
 }
