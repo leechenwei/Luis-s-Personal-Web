@@ -67,9 +67,9 @@ export const projects: Project[] = [
   {
     id: "self-evaluating-rag",
     title: "Self-Evaluating Agentic RAG",
-    tagline: "A document chatbot that tests itself after every change",
+    tagline: "RAG chatbot with a built-in evaluation workflow",
     description:
-      "A chatbot that answers from your documents and scores itself against a golden dataset of test questions after every change, so 'is it still accurate?' becomes a number.",
+      "A production-shaped RAG chatbot where users curate a golden Q&A dataset, run regression-style evaluations on demand, and track metric deltas across config changes. It turns 'is the chatbot still accurate?' into a number you can graph.",
     tech: [
       "Python",
       "Streamlit",
@@ -79,15 +79,16 @@ export const projects: Project[] = [
       "BM25 + Reranker",
     ],
     highlights: [
-      "**Hybrid search** (meaning + keyword, BM25) found the right document for **19 of 19** test questions. A BGE reranker can be switched on, but it ranked lower (MRR 0.89 vs 0.94), so it stays off",
-      "An **AI judge** checks every claim in an answer against its source. It agreed with my hand-labelled answers on **12 of 12**",
-      "**One-click evaluation** with Hit@k, MRR, keyword and refusal scores, plus a history of what changed since the last run",
-      "The AI **decides when to search** (LangGraph agent loop), and visitors use their own API key, so hosting costs **RM0**",
+      "Hybrid retrieval: dense (ChromaDB + MiniLM) plus BM25, fused via Reciprocal Rank Fusion, with a switchable BGE cross-encoder reranker. An ablation showed hybrid ranks best on this data (MRR 0.94 vs 0.89 with the reranker), so the reranker is off by default",
+      "Agentic loop with function-calling: the LLM decides when to retrieve, rewrite, or honestly refuse, orchestrated through a LangGraph StateGraph",
+      "User-curated golden dataset with live Hit@k, MRR, keyword and refusal-accuracy metrics, plus one-click \"add to answer key\" from any chat answer",
+      "LLM-as-judge faithfulness check, validated against 12 hand-labelled answers (12/12 agreement)",
+      "Per-session multi-tenant isolation, bring-your-own-key, and zero server-side persistence",
     ],
     category: "ai",
     type: "personal",
     media: [{ src: "/media/rag-demo.jpg", alt: "Live Streamlit demo: chat, knowledge base, eval dataset and run-evaluation tabs" }],
-    metrics: ["Hit@5 1.00 (19 of 19)", "AI judge 12/12", "RM0 hosting"],
+    metrics: ["Hit@k / MRR / refusal-accuracy evals built-in", "Public BYOK demo"],
     icon: "BrainCircuit",
     link: "https://github.com/leechenwei/Agentic-RAG",
     demo: "https://chenwei-rag.streamlit.app/",
