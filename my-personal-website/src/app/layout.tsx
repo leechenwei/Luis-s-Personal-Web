@@ -1,10 +1,10 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
 /* JSON-LD Person entity: tells search engines this site, the GitHub and the
-   LinkedIn are the same Lee Chen Wei — improves name-search results. */
+   LinkedIn are the same Lee Chen Wei, which improves name-search results. */
 const PERSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -39,21 +39,24 @@ const PERSON_LD = {
   ],
 };
 
-const inter = Inter({
+/* One family: IBM Plex Sans for text, Plex Mono for data. */
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const grotesk = Space_Grotesk({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-grotesk",
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 const TITLE = "Lee Chen Wei (Luis) | Applied AI Engineer";
 const DESCRIPTION =
-  "Applied AI Engineer building production LLM systems — public Self-Evaluating Agentic RAG, multi-channel AI assistant with vector memory, and full-stack SaaS for SMEs. Explore the portfolio in 2D, walk it in 3D, or ask its built-in AI.";
+  "Applied AI Engineer in Malaysia. Projects include a public self-evaluating RAG chatbot, a dialogue system, and client SaaS apps. Read the portfolio, walk it in 3D, or ask its built-in AI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://luis-s-personal-web.vercel.app"),
@@ -78,7 +81,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    siteName: "Luis — Applied AI Engineer",
+    siteName: "Luis, Applied AI Engineer",
     type: "website",
     locale: "en_US",
   },
@@ -105,7 +108,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${grotesk.variable} font-sans`}>
+      <body className={`${plexSans.variable} ${plexMono.variable} font-sans`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}

@@ -91,7 +91,7 @@ export default function VisitorTicker() {
   }, []);
 
   return (
-    // bottom-28: clears the Chatwoot launcher bubble that lives bottom-left
+    // bottom-28: keeps clear of the bottom-left corner
     <div className="fixed bottom-28 left-6 z-40 pointer-events-none">
       <AnimatePresence>
         {current && (

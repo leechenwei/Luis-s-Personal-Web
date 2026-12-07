@@ -11,9 +11,9 @@ import type { Project } from "@/data/projects";
 
 function status(p: Project): { dot: string; label: string; live: boolean } {
   if (p.retired) return { dot: "◌", label: "retired", live: false };
-  if (p.demo) return { dot: "●", label: "live — public demo", live: true };
-  if (p.type === "company") return { dot: "●", label: "in production", live: true };
-  return { dot: "◐", label: "built & delivered", live: false };
+  if (p.demo) return { dot: "●", label: "running · public demo", live: true };
+  if (p.type === "company") return { dot: "●", label: "running in production", live: true };
+  return { dot: "◐", label: "built, not hosted", live: false };
 }
 
 /* Fullscreen lightbox (portal: hover transforms would trap position:fixed) */
@@ -129,12 +129,12 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="flex md:flex-col items-baseline md:items-start gap-3 md:gap-1.5">
         <p
           className={`font-mono-ui text-[12px] ${
-            s.live ? "text-[#0E7C66] dark:text-[#37D3A8]" : "text-[#9CA3AF] dark:text-[#7A8194]"
+            s.live ? "text-[#0E7C66] dark:text-[#37D3A8]" : "text-[#6B7280] dark:text-[#7A8194]"
           }`}
         >
           {s.dot} {s.label}
         </p>
-        <p className="font-mono-ui text-[11px] uppercase tracking-wider text-[#9CA3AF] dark:text-[#7A8194]">
+        <p className="font-mono-ui text-[12px] uppercase tracking-wider text-[#6B7280] dark:text-[#7A8194]">
           {project.type === "company" ? "Inside Advisory" : "Personal"} ·{" "}
           {project.category}
         </p>
@@ -142,7 +142,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       {/* Content */}
       <div className="min-w-0">
-        <h3 className="font-display text-lg md:text-xl font-bold text-[#1A1D23] dark:text-[#F2F3F7] group-hover:text-[#2456F0] dark:group-hover:text-[#7C97FF] dark:hover:text-[#7C97FF] transition-colors duration-300">
+        <h3 className="font-display text-lg md:text-xl font-bold text-[#1A1D23] dark:text-[#F2F3F7] group-hover:text-[#2456F0] dark:group-hover:text-[#7C97FF] transition-colors duration-300">
           {project.title}
         </h3>
         <p className="text-sm text-[#6B7280] dark:text-[#9AA1B2] mt-0.5">{project.tagline}</p>
@@ -153,18 +153,18 @@ export default function ProjectCard({ project }: { project: Project }) {
           </p>
         )}
 
-        <ul className="mt-3 space-y-1.5">
+        <ul className="mt-3 space-y-1.5 max-w-[70ch]">
           {project.highlights.map((h, i) => (
             <li
               key={i}
-              className="text-[13px] leading-relaxed text-[#374151] dark:text-[#C3C8D4] pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#D1D5DB] dark:before:text-[#3A4152] dark:text-[#3A4152]"
+              className="text-[13px] leading-relaxed text-[#374151] dark:text-[#C3C8D4] pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-[#D1D5DB] dark:before:text-[#3A4152]"
             >
               {h}
             </li>
           ))}
         </ul>
 
-        <p className="font-mono-ui text-[11px] text-[#9CA3AF] dark:text-[#7A8194] mt-3">
+        <p className="font-mono-ui text-[12px] text-[#6B7280] dark:text-[#7A8194] mt-3">
           {project.tech.join(" · ")}
         </p>
 

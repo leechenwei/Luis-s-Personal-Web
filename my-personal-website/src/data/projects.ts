@@ -46,12 +46,12 @@ export const personalInfo = {
   github: "https://github.com/leechenwei",
   linkedin: "https://www.linkedin.com/in/luislcw02/",
   resumeUrl: "/Lee_Chen_Wei_Resume.pdf",
-  bio: "I'm an Applied AI Engineer building production LLM-powered systems. I deployed a public Self-Evaluating Agentic RAG and shipped a multi-channel AI assistant with identity-scoped vector memory at Inside Advisory. I turn agentic retrieval, automation, and full-stack engineering into tools that businesses use daily. Computer Science (AI) graduate from University of Malaya, with Distinction. Open to Applied AI Engineer roles.",
+  bio: "I studied Computer Science (AI) at University of Malaya and graduated with Distinction. Since then I have built LLM systems and client SaaS apps at Inside Advisory, and I still maintain several of them.",
   education: {
     university: "University of Malaya",
     degree: "Bachelor of Computer Science (Artificial Intelligence)",
     honours: "Pass with Honours (With Distinction)",
-    period: "Oct 2022 — March 2026",
+    period: "Oct 2022 – March 2026",
     cgpa: "3.80 / 4.00",
     location: "Kuala Lumpur, Malaysia",
     transcriptUrl: "/UM_Transcript_ChenWei.pdf",
@@ -226,7 +226,7 @@ export const projects: Project[] = [
   },
   {
     id: "enterprise-ai-assistant",
-    title: "Enterprise AI Assistant",
+    title: "Inside Assistant",
     tagline: "Internal AI with calendar, docs, and contextual memory",
     description:
       "Developed an enterprise AI assistant that integrates with calendar, document management, and team communication platforms. Features dual-brain modes for personal vs. company context, with persistent memory per user.",
@@ -244,7 +244,7 @@ export const projects: Project[] = [
       { src: "/media/ia-wa-relay.jpg", alt: "Inside Assistant relaying updates between teammates over WhatsApp: forwarding a staging release note and returning the reply '— via Inside Assistant' (names and client systems redacted)" },
       { src: "/media/diagram-assistant.jpg", alt: "Architecture: WhatsApp/Web/Lark channels, unified gateway, agent core with pgvector identity-scoped memory" },
     ],
-    metrics: ["8\u201310 daily internal users", "3 channels"],
+    metrics: ["8\u201310 internal users while it ran", "3 channels"],
     icon: "Bot",
   },
   {
@@ -358,10 +358,10 @@ export const experiences: Experience[] = [
   {
     company: "Inside Advisory Sdn Bhd",
     role: "Full-stack Developer & AI Engineer",
-    period: "Aug 2025 — Present",
+    period: "Aug 2025 – Present",
     location: "Puchong, Malaysia",
     description: [
-      "Built 'Inside Assistant', a production multi-channel AI system (WhatsApp / Web / Lark) on Next.js with identity-scoped vector memory using Supabase pgvector and OpenAI text-embedding-3-small; migrated the LLM backend from a self-hosted Claude proxy to BytePlus for cost efficiency, serving 8–10 internal users",
+      "Built 'Inside Assistant', a production multi-channel AI system (WhatsApp / Web / Lark) on Next.js with identity-scoped vector memory using Supabase pgvector and OpenAI text-embedding-3-small; migrated the LLM backend from a self-hosted Claude proxy to BytePlus for cost efficiency. It served 8–10 internal users until it was retired",
       "Prototyped 'AI Conversational Lead Intelligence', a real-time WhatsApp webhook pipeline with multi-criteria LLM-based lead scoring and Groq Whisper voice/image transcription for CRM intelligence",
       "Delivered 3 client SaaS apps end-to-end on Next.js + Supabase (RM5k MRR) across AV/IoT, steel manufacturing, and education: an ERP with 10+ modules (20 daily users), a FIFO manufacturing system with QR-driven cutting operations, and a coding-school platform; also automated P&L / balance-sheet pipelines with n8n and Node/Express plus a live dashboard",
       "Maintain 3 pre-existing production SaaS systems (pest control, fire safety, concrete manufacturing): bug fixes, feature requests, user support, and performance triage across TypeScript / Node.js codebases",
@@ -372,7 +372,7 @@ export const experiences: Experience[] = [
   {
     company: "Dell Technologies",
     role: "Software Engineer Intern",
-    period: "Jul 2024 — Jan 2025",
+    period: "Jul 2024 – Jan 2025",
     location: "Cyberjaya, Malaysia",
     description: [
       "Designed and independently developed key modules for an agentless Database Monitoring System automating real-time tracking across Oracle environments",
@@ -384,7 +384,7 @@ export const experiences: Experience[] = [
   {
     company: "Great Impressive Management Services",
     role: "Database Specialist Intern",
-    period: "Jun 2022 — Sept 2022",
+    period: "Jun 2022 – Sept 2022",
     location: "Klang, Malaysia",
     description: [
       "Managed data entry and maintenance in SQL Accounting Software, ensuring database integrity and availability",
@@ -401,21 +401,16 @@ export const awards: Award[] = [
     type: "hackathon",
   },
   {
-    title: "UMHackathon 2nd Runner-Up — Healthcare Domain",
+    title: "UMHackathon 2nd Runner-Up, Healthcare Domain",
     year: "2023",
     type: "hackathon",
   },
   {
-    title: "Programming League National — UM 2nd Runner-Up",
+    title: "Programming League National, UM 2nd Runner-Up",
     year: "2023",
     type: "competition",
   },
-  { title: "Dean's List — Y4S1", year: "2025/2026", type: "academic" },
-  { title: "Dean's List — Y3S2", year: "2025", type: "academic" },
-  { title: "Dean's List — Y3S1", year: "2024/2025", type: "academic" },
-  { title: "Dean's List — Y2S2", year: "2024", type: "academic" },
-  { title: "Dean's List — Y2S1", year: "2023/2024", type: "academic" },
-  { title: "Dean's List — Y1S1", year: "2022/2023", type: "academic" },
+  { title: "Dean's List, 6 semesters", year: "2022–2026", type: "academic" },
 ];
 
 export const techStack = [
@@ -423,13 +418,10 @@ export const techStack = [
   { name: "RAG", category: "ai" },
   { name: "LangGraph", category: "ai" },
   { name: "LangChain", category: "ai" },
-  { name: "Hybrid Search (Dense + BM25)", category: "ai" },
-  { name: "RRF", category: "ai" },
+  { name: "Hybrid Search (Dense + BM25 + RRF)", category: "ai" },
   { name: "BGE Reranker", category: "ai" },
   { name: "Function Calling", category: "ai" },
-  { name: "Agent Orchestration", category: "ai" },
   { name: "RAG Evaluation (Hit@k, MRR)", category: "ai" },
-  { name: "Prompt Engineering", category: "ai" },
   // LLM APIs
   { name: "BytePlus", category: "ai" },
   { name: "Google Gemini", category: "ai" },
@@ -439,7 +431,6 @@ export const techStack = [
   // Languages
   { name: "Python", category: "language" },
   { name: "TypeScript", category: "language" },
-  { name: "JavaScript", category: "language" },
   { name: "SQL", category: "language" },
   // Frontend
   { name: "Next.js", category: "frontend" },
@@ -458,7 +449,6 @@ export const techStack = [
   { name: "Vercel", category: "devops" },
   { name: "Zeabur", category: "devops" },
   { name: "n8n", category: "devops" },
-  { name: "Git", category: "devops" },
   { name: "Playwright", category: "devops" },
   { name: "pytest", category: "devops" },
   { name: "Vitest", category: "devops" },

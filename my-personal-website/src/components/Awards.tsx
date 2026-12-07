@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ScrollReveal from "./ScrollReveal";
 import { awards, personalInfo } from "@/data/projects";
 
 /* Education + honors as a clean two-column ledger. */
@@ -13,9 +12,8 @@ export default function Awards() {
     <div className="container mx-auto px-6 py-14 md:py-20 max-w-4xl">
       <div className="grid md:grid-cols-2 gap-12 md:gap-16">
         {/* Education */}
-        <ScrollReveal>
         <div>
-          <p className="eyebrow">Education</p>
+          <h2 className="section-title">Education</h2>
           <div className="mt-3 border-t border-[#1A1D23] dark:border-[#8B93A7] pt-5">
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 rounded-lg bg-white dark:bg-[#161A24] border border-[#E5E4E0] dark:border-[#252A36] p-1.5 flex items-center justify-center shrink-0">
@@ -64,12 +62,10 @@ export default function Awards() {
             </p>
           </div>
         </div>
-        </ScrollReveal>
 
         {/* Awards */}
-        <ScrollReveal delay={0.1}>
         <div>
-          <p className="eyebrow">Honors</p>
+          <h2 className="section-title">Honors</h2>
           <div className="mt-3 border-t border-[#1A1D23] dark:border-[#8B93A7]">
             {awards.map((award) => (
               <div
@@ -77,14 +73,13 @@ export default function Awards() {
                 className="flex items-baseline justify-between gap-4 py-2.5 border-b border-[#E5E4E0] dark:border-[#252A36]"
               >
                 <p className="text-[13px] text-[#374151] dark:text-[#C3C8D4]">{award.title}</p>
-                <p className="font-mono-ui text-[11px] text-[#9CA3AF] dark:text-[#7A8194] shrink-0">
+                <p className="font-mono-ui text-[12px] text-[#6B7280] dark:text-[#7A8194] shrink-0">
                   {award.year}
                 </p>
               </div>
             ))}
           </div>
         </div>
-        </ScrollReveal>
       </div>
     </div>
   );

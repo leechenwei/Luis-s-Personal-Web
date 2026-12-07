@@ -48,7 +48,7 @@ export default function Header() {
 
   return (
     <>
-      {/* Floating theme toggle — no header bar */}
+      {/* Floating theme toggle, no header bar */}
       <button
         onClick={toggle}
         aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
@@ -71,10 +71,10 @@ export default function Header() {
               className="group flex items-center gap-2.5 cursor-pointer"
             >
               <span
-                className={`font-mono-ui text-[10px] uppercase tracking-[0.15em] transition-all duration-300 ${
+                className={`font-mono-ui text-[12px] transition-colors duration-300 ${
                   isActive
-                    ? "text-[#2456F0] dark:text-[#7C97FF] opacity-100"
-                    : "text-[#9CA3AF] dark:text-[#7A8194] opacity-0 group-hover:opacity-100"
+                    ? "text-[#2456F0] dark:text-[#7C97FF]"
+                    : "text-[#6B7280] dark:text-[#9AA1B2] group-hover:text-[#1A1D23] dark:group-hover:text-[#F2F3F7]"
                 }`}
               >
                 {label}
