@@ -31,8 +31,9 @@ const SUCCESS = [
 
 const RESULTS = [
   { setup: "Meaning search only", hit: "0.95", mrr: "0.95" },
-  { setup: "+ keyword search", hit: "1.00", mrr: "0.94", best: true },
-  { setup: "+ reranker", hit: "1.00", mrr: "0.89" },
+  { setup: "Keyword search only (BM25)", hit: "1.00", mrr: "0.95" },
+  { setup: "Both combined (default)", hit: "1.00", mrr: "0.94", best: true },
+  { setup: "Both + reranker (optional)", hit: "1.00", mrr: "0.89" },
 ];
 
 export default function AgenticRagCaseStudy() {
@@ -124,7 +125,7 @@ export default function AgenticRagCaseStudy() {
         </thead>
         <tbody>
           {RESULTS.map((r) => (
-            <tr key={r.setup} className={`${row} ${r.best ? "font-semibold text-[#0E7C66] dark:text-[#37D3A8]" : "text-[#1A1D23] dark:text-[#F2F3F7]"}`}>
+            <tr key={r.setup} className={`${row} text-[#1A1D23] dark:text-[#F2F3F7] ${r.best ? "font-semibold" : ""}`}>
               <td className="py-2.5 pr-4">{r.setup}</td>
               <td className="py-2.5 text-right">{r.hit}</td>
               <td className="py-2.5 text-right">{r.mrr}</td>
@@ -133,17 +134,21 @@ export default function AgenticRagCaseStudy() {
         </tbody>
       </table>
       <p className={body}>
-        Keyword search found the right document for <B>19 of 19 questions</B>.
-        The reranker, a popular upgrade, ranked them lower (<B>MRR 0.89 vs
-        0.94</B>), so I kept the simpler setup. At first it looked much worse,
-        at MRR 0.84. The cause was my golden dataset: it accepted only one
-        correct document per question, but my documents overlap. When I listed
-        every correct document, it rose to 0.89. <B>I check the test before I
-        trust the score.</B>
+        On 19 questions, the first three setups are <B>statistically tied</B>:
+        their 95% confidence ranges overlap. I made the combined setup the
+        default because it covers both exact words and reworded questions, not
+        because it won. The reranker, a popular upgrade, <B>ranked lower (MRR
+        0.89 vs 0.94)</B>, so it is optional and off by default.
+      </p>
+      <p className={body}>
+        At first the reranker looked much worse, at MRR 0.84. The cause was my
+        golden dataset: it accepted only one correct document per question, but
+        my documents overlap. When I listed every correct document, it rose to
+        0.89. <B>Before I blame the model, I check the test.</B>
       </p>
       <p className="mt-3 font-mono-ui text-[12px] text-[#6B7280] dark:text-[#9AA1B2]">
         Source: <code>python -m eval.ablation</code>, no AI calls, same result on
-        every run ·{" "}
+        every run. Tests run on every push (GitHub Actions) ·{" "}
         <a href="https://github.com/leechenwei/Agentic-RAG#results--what-each-retrieval-stage-adds" target="_blank" rel="noopener noreferrer" className={a}>full results ↗</a>
         {"   ·   "}
         <a href="https://github.com/leechenwei/Agentic-RAG/blob/main/tests/test_retrieval.py" target="_blank" rel="noopener noreferrer" className={a}>the 0.90 test ↗</a>

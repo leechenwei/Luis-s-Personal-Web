@@ -79,10 +79,11 @@ export const projects: Project[] = [
       "BM25 + Reranker",
     ],
     highlights: [
-      "Hybrid retrieval: dense (ChromaDB + MiniLM) plus BM25, fused via Reciprocal Rank Fusion, with a switchable BGE cross-encoder reranker. An ablation showed hybrid ranks best on this data (MRR 0.94 vs 0.89 with the reranker), so the reranker is off by default",
+      "Hybrid retrieval: dense (ChromaDB + MiniLM) plus BM25, fused via Reciprocal Rank Fusion, with a switchable BGE cross-encoder reranker. Hybrid is the default; the reranker ranked lower on this data (MRR 0.89 vs 0.94), so it is optional and off by default",
       "Agentic loop with function-calling: the LLM decides when to retrieve, rewrite, or honestly refuse, orchestrated through a LangGraph StateGraph",
       "User-curated golden dataset with live Hit@k, MRR, keyword and refusal-accuracy metrics, plus one-click \"add to answer key\" from any chat answer",
-      "LLM-as-judge faithfulness check, validated against 12 hand-labelled answers (12/12 agreement)",
+      "LLM-as-judge faithfulness check in the eval, validated against 12 hand-labelled answers (12/12 agreement)",
+      "Pipeline switch (dense only, BM25 only, hybrid, hybrid + rerank) and CI tests on every push (GitHub Actions)",
       "Per-session multi-tenant isolation, bring-your-own-key, and zero server-side persistence",
     ],
     category: "ai",
