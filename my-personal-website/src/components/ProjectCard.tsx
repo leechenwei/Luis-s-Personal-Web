@@ -187,9 +187,10 @@ export default function ProjectCard({ project }: { project: Project }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={m.src}
+                  src={m.src.replace("/media/", "/media/thumbs/")}
                   alt={m.alt}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top group-hover/thumb:scale-105 transition-transform duration-300"
                 />
               </button>

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Lee Chen Wei (Luis) — Applied AI Engineer";
+export const alt = "Lee Chen Wei (Luis), Applied AI Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -59,7 +59,7 @@ export default function OGImage() {
             display: "flex",
           }}
         >
-          Applied AI Engineer — I build LLM systems that run in production,
+          Applied AI Engineer. I build LLM systems that run in production,
           not in notebooks.
         </div>
 
@@ -77,7 +77,7 @@ export default function OGImage() {
         >
           <span>1 yr production AI</span>
           <span style={{ color: "#D1D5DB" }}>·</span>
-          <span>11 systems live</span>
+          <span>6 production SaaS</span>
           <span style={{ color: "#D1D5DB" }}>·</span>
           <span>RM5k MRR</span>
           <span style={{ color: "#D1D5DB" }}>·</span>
