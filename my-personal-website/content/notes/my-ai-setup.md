@@ -1,7 +1,7 @@
 ---
 title: My AI setup: one main tool, four chat apps
 date: 2026-12-09
-summary: Claude Code is where I build, in the cloud and in my terminal. Four chat apps are where I think, search and play. Here is what each one is for, and how I keep the cost down.
+summary: Claude Code is where I build, in the cloud and in my terminal. Four chat apps are where I think, research and test new models. Here is what each one is for, and how I keep the cost down.
 kind: toolkit
 tags: Claude Code, setup, AI tools
 draft: false
@@ -35,10 +35,10 @@ Outside coding, I switch between four chat apps:
 | App | What I use it for |
 |---|---|
 | **Meta AI** | My daily thinking partner for ideas and research. It pushes back on me instead of agreeing with everything I say. |
-| **DeepSeek** | Anything in Chinese, and fun questions about the zodiac and fortune telling (算命). |
+| **DeepSeek** | Anything in Chinese. |
 | **ChatGPT** | Very quick searches. |
 | **Gemini** | When I need to upload many photos. |
 
 ## Why so many apps?
 
-Mood is part of it. But the main reason: **each app gives me a different company's newest model.** When a new model comes out, I can try it the same day and judge it myself, instead of reading what other people think about it.
+**Each app gives me a different company's newest model.** When a new model comes out, I can try it the same day and judge it myself, instead of reading what other people think about it.

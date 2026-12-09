@@ -8,6 +8,9 @@ import {
 } from "@/data/projects";
 import { getNoteSections } from "@/lib/notes";
 
+// Gemini can take over 10 s (the Vercel default) when it is busy.
+export const maxDuration = 30;
+
 /* ================================================================== */
 /*  Mini-RAG over the portfolio.                                       */
 /*  - Knowledge base: section-level chunks built from the same data    */
@@ -259,43 +262,56 @@ STRICT RULES:
 SOURCES:
 ${contextBlock}`;
 
-  const res = await fetch(
-    // ponytail: "-latest" alias self-heals when Google retires a model; pin gemini-3.8-flash if output quality drifts
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": key,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: messages.map((m) => ({
-          role: m.role === "assistant" ? "model" : "user",
-          parts: [{ text: m.text }],
-        })),
-        generationConfig: { temperature: 0.4, maxOutputTokens: 512 },
-      }),
-    }
-  );
+  // Gemini returns 503 "high demand" at busy times. Try the main model, then the
+  // lighter one, each with its own time limit (2 x 12 s fits in maxDuration).
+  const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: messages.map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.text }],
+    })),
+    generationConfig: { temperature: 0.4, maxOutputTokens: 512 },
+  });
 
-  if (!res.ok) {
-    console.error("Gemini error", res.status, await res.text());
-    return NextResponse.json(
-      { error: "The AI hiccuped. Try again, or just email me!" },
-      { status: 502 }
-    );
+  let text: string | undefined;
+  for (const model of MODELS) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: payload,
+          signal: AbortSignal.timeout(12_000),
+        }
+      );
+      if (!res.ok) {
+        console.error("Gemini error", model, res.status, await res.text());
+        continue;
+      }
+      const data = await res.json();
+      text =
+        data?.candidates?.[0]?.content?.parts
+          ?.map((p: { text?: string }) => p.text ?? "")
+          .join("") || undefined;
+      if (text) break;
+    } catch (err) {
+      console.error("Gemini timeout or network error", model, err);
+    }
   }
 
-  const data = await res.json();
-  const text: string | undefined =
-    data?.candidates?.[0]?.content?.parts
-      ?.map((p: { text?: string }) => p.text ?? "")
-      .join("") || undefined;
+  // Both models busy: still answer with the matching sources, so the visitor can open them.
+  if (!text && retrieved.length) {
+    text =
+      "The AI model is busy right now, so I can't write a full answer. These parts of the portfolio match your question:\n" +
+      retrieved.map((r) => `- ${r.title} [${r.n}]`).join("\n") +
+      `\n\nTry again in a minute, or email ${personalInfo.email}.`;
+  }
 
   if (!text) {
     return NextResponse.json(
-      { error: "Empty response. Try rephrasing?" },
+      { error: `The AI is busy right now. Try again in a minute, or email ${personalInfo.email}.` },
       { status: 502 }
     );
   }
