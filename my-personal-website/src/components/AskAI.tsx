@@ -50,7 +50,7 @@ const SUGGESTIONS = [
 
 const GREETING: Msg = {
   role: "assistant",
-  text: `Hi! I'm Luis's AI assistant — a mini-RAG grounded in this portfolio. Ask me anything; my answers cite their sources. (Yes, he built me into his own site 🙂)`,
+  text: `Hi! I'm Luis's AI assistant, a mini-RAG grounded in this portfolio. Ask me anything; my answers cite their sources. (Yes, he built me into his own site 🙂)`,
 };
 
 /* Render answer text with [n] / [1, 3] citations as clickable chips */
@@ -76,7 +76,7 @@ function CitedText({
               return (
                 <sup
                   key={j}
-                  title={src ? `${src.source} — ${src.title}` : undefined}
+                  title={src ? `${src.source}: ${src.title}` : undefined}
                   onClick={() => src && onView(src.source)}
                   className="inline-flex items-center justify-center min-w-4 h-4 px-1 mx-0.5 rounded bg-[#2456F0]/10 dark:bg-[#7C97FF]/15 border border-[#2456F0]/30 dark:border-[#7C97FF]/40 text-[#2456F0] dark:text-[#7C97FF] text-[9px] font-bold align-super cursor-pointer hover:bg-[#2456F0]/20 transition-colors"
                 >
@@ -244,7 +244,7 @@ export default function AskAI() {
           role: "assistant",
           text: res.ok
             ? data.text
-            : (data.error ?? "Something went wrong — try again?"),
+            : (data.error ?? "Something went wrong. Try again?"),
           sources: res.ok ? data.sources : undefined,
         },
       ]);
@@ -253,7 +253,7 @@ export default function AskAI() {
         ...m,
         {
           role: "assistant",
-          text: `Network hiccup — try again, or email ${personalInfo.email}.`,
+          text: `Network hiccup. Try again, or email ${personalInfo.email}.`,
         },
       ]);
     } finally {
@@ -280,7 +280,7 @@ export default function AskAI() {
               }}
               className="text-left text-[12.5px] leading-snug text-[#1A1D23] dark:text-[#F2F3F7] cursor-pointer"
             >
-              Hi there — I&apos;m Luis&apos;s{" "}
+              Hi there, I&apos;m Luis&apos;s{" "}
               <span className="text-[#2456F0] dark:text-[#7C97FF] font-semibold">
                 AI assistant
               </span>
@@ -366,7 +366,7 @@ export default function AskAI() {
               <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 py-4">
                 <p className="text-[11px] text-[#6B7280] dark:text-[#9AA1B2] mb-3">
                   Every answer is grounded in these{" "}
-                  {kb?.files.length ?? "…"} sources — built from the same data
+                  {kb?.files.length ?? "…"} sources, built from the same data
                   that renders this site. Click a file to read it.
                 </p>
                 <div className="space-y-1">

@@ -227,7 +227,7 @@ function buildExhibits(): Exhibit[] {
       `• ${personalInfo.phone}`,
     ],
     accent: ACCENTS.blue,
-    footer: "E — open GitHub profile",
+    footer: "Press E to open GitHub profile",
     url: personalInfo.github,
     urlLabel: "open GitHub profile",
   });
@@ -246,7 +246,7 @@ function buildExhibits(): Exhibit[] {
       "6× Dean's List across the degree.",
     ],
     accent: ACCENTS.purple,
-    footer: "E — view transcript",
+    footer: "Press E to view transcript",
     url: edu.transcriptUrl,
     urlLabel: "view transcript",
   });
@@ -283,9 +283,9 @@ function buildExhibits(): Exhibit[] {
         ],
         accent: ACCENTS.emerald,
         footer: p.demo
-          ? "E — launch live demo"
+          ? "Press E to launch live demo"
           : p.link
-            ? "E — open GitHub repo"
+            ? "Press E to open GitHub repo"
             : undefined,
         url: p.demo || p.link,
         urlLabel: p.demo ? "launch live demo" : "open GitHub repo",
@@ -801,7 +801,7 @@ export default function Portfolio3D() {
             "• linkedin.com/in/luislcw02",
           ],
           accent: ACCENTS.emerald,
-          footer: "E — say hello via WhatsApp",
+          footer: "Press E to say hello via WhatsApp",
         }),
       })
     );
@@ -1096,7 +1096,7 @@ export default function Portfolio3D() {
       /* HUD: interaction hint + zone + progress */
       if (hintRef.current) {
         const near = introT < 0 ? nearInteractable() : undefined;
-        hintRef.current.textContent = near ? `Press E — ${near.label}` : "";
+        hintRef.current.textContent = near ? `Press E to ${near.label}` : "";
         hintRef.current.style.opacity = near ? "1" : "0";
       }
       if (zoneRef.current) {
@@ -1200,13 +1200,13 @@ export default function Portfolio3D() {
       {/* Controls bar */}
       {locked && (
         <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-4 text-[11px] text-white/40 font-medium">
-          <span>WASD — move</span>
-          <span>Mouse — look</span>
-          <span>Shift — sprint</span>
-          <span>Space — jump</span>
-          <span>E — interact</span>
-          <span>M — {muted ? "unmute" : "mute"}</span>
-          <span>Esc — pause</span>
+          <span>WASD: move</span>
+          <span>Mouse: look</span>
+          <span>Shift: sprint</span>
+          <span>Space: jump</span>
+          <span>E: interact</span>
+          <span>M: {muted ? "unmute" : "mute"}</span>
+          <span>Esc: pause</span>
         </div>
       )}
 
@@ -1228,12 +1228,12 @@ export default function Portfolio3D() {
             Walk the <span className="text-blue-400">Light Bridge</span>
           </h1>
           <p className="text-white/50 mb-8 text-sm md:text-base text-center max-w-md px-6">
-            A first-person journey through my work — floating in open space,
+            A first-person journey through my work, floating in open space,
             door by door.
           </p>
           {isTouch ? (
             <p className="max-w-xs text-center text-white/70 text-sm px-6 py-4 rounded-xl border border-white/15 bg-white/5">
-              This experience needs a keyboard &amp; mouse — please visit on a
+              This experience needs a keyboard &amp; mouse. Please visit on a
               desktop browser.
             </p>
           ) : (
@@ -1246,15 +1246,15 @@ export default function Portfolio3D() {
                 {cooldown ? "◌ one moment…" : "▶ Click to Enter"}
               </button>
               <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/40 max-w-md">
-                <span>WASD — move</span>
-                <span>Mouse — look</span>
-                <span>Shift — sprint</span>
-                <span>Space — jump</span>
-                <span>E — interact</span>
-                <span>M — mute</span>
+                <span>WASD: move</span>
+                <span>Mouse: look</span>
+                <span>Shift: sprint</span>
+                <span>Space: jump</span>
+                <span>E: interact</span>
+                <span>M: mute</span>
               </div>
               <p className="mt-4 text-[11px] text-white/25">
-                🔊 headphones recommended — the ambience is synthesized live
+                🔊 headphones recommended: the ambience is synthesized live
               </p>
               <p className="mt-6 text-xs font-medium text-violet-300/70">
                 ✦ Built with{" "}

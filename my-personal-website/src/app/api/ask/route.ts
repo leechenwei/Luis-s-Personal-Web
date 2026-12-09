@@ -32,7 +32,7 @@ function buildChunks(): Chunk[] {
     source: "profile.md",
     title: "Profile & contact",
     text: [
-      `${personalInfo.name} ("${personalInfo.alias}") — ${personalInfo.title}, ${personalInfo.subtitle}.`,
+      `${personalInfo.name} ("${personalInfo.alias}"), ${personalInfo.title}, ${personalInfo.subtitle}.`,
       `Location: ${personalInfo.location}.`,
       personalInfo.bio,
       `Email ${personalInfo.email}, phone/WhatsApp ${personalInfo.phone}.`,
@@ -50,7 +50,7 @@ function buildChunks(): Chunk[] {
   for (const e of experiences) {
     chunks.push({
       source: `experience/${e.company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`,
-      title: `${e.company} — ${e.role}`,
+      title: `${e.company}: ${e.role}`,
       text: [
         `${e.company}, ${e.role} (${e.period}, ${e.location}).`,
         ...e.description.map((d) => `- ${d.replace(/\*\*/g, "")}`),
@@ -63,12 +63,12 @@ function buildChunks(): Chunk[] {
       source: `projects/${p.id}.md`,
       title: p.title,
       text: [
-        `${p.title} — ${p.tagline}. (${p.type} project, category ${p.category})`,
+        `${p.title}: ${p.tagline}. (${p.type} project, category ${p.category})`,
         p.description,
         `Tech: ${p.tech.join(", ")}.`,
         ...p.highlights.map((h) => `- ${h.replace(/\*\*/g, "")}`),
         ...(p.metrics ? [`Metrics: ${p.metrics.join("; ")}`] : []),
-        ...(p.retired ? ["Status: retired — no longer running in production."] : []),
+        ...(p.retired ? ["Status: retired, no longer running in production."] : []),
         p.link ? `Repo: ${p.link}` : "",
         p.demo ? `Live demo: ${p.demo}` : "",
       ]
@@ -184,7 +184,7 @@ export async function POST(req: NextRequest) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) {
     return NextResponse.json(
-      { error: "AI is offline right now — please email me instead!" },
+      { error: "AI is offline right now. Please email me instead!" },
       { status: 503 }
     );
   }
@@ -193,7 +193,7 @@ export async function POST(req: NextRequest) {
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (rateLimited(ip)) {
     return NextResponse.json(
-      { error: "Slow down a little — try again in a minute." },
+      { error: "Slow down a little. Try again in a minute." },
       { status: 429 }
     );
   }
@@ -269,7 +269,7 @@ ${contextBlock}`;
   if (!res.ok) {
     console.error("Gemini error", res.status, await res.text());
     return NextResponse.json(
-      { error: "The AI hiccuped — try again, or just email me!" },
+      { error: "The AI hiccuped. Try again, or just email me!" },
       { status: 502 }
     );
   }
@@ -282,7 +282,7 @@ ${contextBlock}`;
 
   if (!text) {
     return NextResponse.json(
-      { error: "Empty response — try rephrasing?" },
+      { error: "Empty response. Try rephrasing?" },
       { status: 502 }
     );
   }

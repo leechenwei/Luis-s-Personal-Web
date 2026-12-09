@@ -1,6 +1,24 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"],
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript"
+  ],
   "rules": {
-    "react/no-unescaped-entities": "off"
+    "react/no-unescaped-entities": "off",
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "Literal[value=/\u2014/]:not(JSXAttribute[name.name='className'] > Literal)",
+        "message": "No em-dash (\u2014) in visible copy: it reads as AI-written. Use a comma, colon, full stop or parentheses."
+      },
+      {
+        "selector": "TemplateElement[value.raw=/\u2014/]",
+        "message": "No em-dash (\u2014) in visible copy: it reads as AI-written. Use a comma, colon, full stop or parentheses."
+      },
+      {
+        "selector": "JSXText[value=/\u2014/]",
+        "message": "No em-dash (\u2014) in visible copy: it reads as AI-written. Use a comma, colon, full stop or parentheses."
+      }
+    ]
   }
 }

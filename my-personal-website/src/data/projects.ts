@@ -244,7 +244,7 @@ export const projects: Project[] = [
     type: "company",
     retired: true,
     media: [
-      { src: "/media/ia-wa-relay.jpg", alt: "Inside Assistant relaying updates between teammates over WhatsApp: forwarding a staging release note and returning the reply '— via Inside Assistant' (names and client systems redacted)" },
+      { src: "/media/ia-wa-relay.jpg", alt: "Inside Assistant relaying updates between teammates over WhatsApp: forwarding a staging release note and returning the reply 'via Inside Assistant' (names and client systems redacted)" },
       { src: "/media/diagram-assistant.jpg", alt: "Architecture: WhatsApp/Web/Lark channels, unified gateway, agent core with pgvector identity-scoped memory" },
     ],
     metrics: ["8\u201310 internal users while it ran", "3 channels"],
