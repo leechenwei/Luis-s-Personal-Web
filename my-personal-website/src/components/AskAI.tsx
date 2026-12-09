@@ -11,6 +11,10 @@ import {
   MessageCircle,
   FileText,
   ChevronDown,
+  ArrowLeft,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
 } from "lucide-react";
 import { personalInfo } from "@/data/projects";
 
@@ -74,14 +78,16 @@ function CitedText({
             {m[1].split(/\s*,\s*/).map((numStr, j) => {
               const src = sources?.find((s) => s.n === Number(numStr));
               return (
-                <sup
+                <button
+                  type="button"
                   key={j}
                   title={src ? `${src.source}: ${src.title}` : undefined}
+                  aria-label={src ? `Open source ${numStr}: ${src.title}` : `Source ${numStr}`}
                   onClick={() => src && onView(src.source)}
-                  className="inline-flex items-center justify-center min-w-4 h-4 px-1 mx-0.5 rounded bg-[#2456F0]/10 dark:bg-[#7C97FF]/15 border border-[#2456F0]/30 dark:border-[#7C97FF]/40 text-[#2456F0] dark:text-[#7C97FF] text-[9px] font-bold align-super cursor-pointer hover:bg-[#2456F0]/20 transition-colors"
+                  className="relative after:absolute after:-inset-2.5 after:content-[''] inline-flex items-center justify-center min-w-4 h-4 px-1 mx-0.5 rounded bg-[#2456F0]/10 dark:bg-[#7C97FF]/15 border border-[#2456F0]/30 dark:border-[#7C97FF]/40 text-[#2456F0] dark:text-[#7C97FF] text-[9px] font-bold align-super cursor-pointer hover:bg-[#2456F0]/20 transition-colors"
                 >
                   {numStr}
-                </sup>
+                </button>
               );
             })}
           </Fragment>
@@ -156,6 +162,7 @@ export default function AskAI() {
   );
   const [expandedSrc, setExpandedSrc] = useState<string | null>(null);
   const [teaser, setTeaser] = useState(false);
+  const [big, setBig] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -188,6 +195,20 @@ export default function AskAI() {
       behavior: "smooth",
     });
   }, [msgs, busy]);
+
+  // Keep the chat for this browser tab, so it survives a visit to another page
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("askai-chat");
+      if (saved) setMsgs(JSON.parse(saved));
+    } catch {}
+  }, []);
+  useEffect(() => {
+    try {
+      if (msgs.length > 1) sessionStorage.setItem("askai-chat", JSON.stringify(msgs));
+      else sessionStorage.removeItem("askai-chat");
+    } catch {}
+  }, [msgs]);
 
   // On (re)open, jump straight to the latest message — not the top
   useEffect(() => {
@@ -321,24 +342,42 @@ export default function AskAI() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-24 right-6 z-50 w-[min(92vw,24rem)] h-[min(70vh,32rem)] flex flex-col rounded-2xl border border-[#E5E4E0] dark:border-[#252A36] bg-white dark:bg-[#161A24] shadow-2xl overflow-hidden"
+            className={`fixed bottom-24 inset-x-3 sm:inset-x-auto sm:right-6 z-50 ${big ? "sm:w-[min(92vw,46rem)] h-[min(80vh,54rem,calc(100dvh-7rem))]" : "sm:w-[24rem] h-[min(70vh,32rem,calc(100dvh-7rem))]"} transition-[width,height] duration-200 flex flex-col rounded-2xl border border-[#E5E4E0] dark:border-[#252A36] bg-white dark:bg-[#161A24] shadow-2xl overflow-hidden`}
           >
             {/* Header */}
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E5E4E0] dark:border-[#252A36] bg-[#FAFAF8] dark:bg-[#10131B]">
-              <div className="w-8 h-8 rounded-lg bg-[#2456F0] flex items-center justify-center">
+            <div className="flex items-center gap-1 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 border-b border-[#E5E4E0] dark:border-[#252A36] bg-[#FAFAF8] dark:bg-[#10131B]">
+              <div className="hidden min-[360px]:flex w-8 h-8 shrink-0 rounded-lg bg-[#2456F0] items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
-              <div className="flex-1">
-                <p className="text-sm font-semibold text-[#1A1D23] dark:text-[#F2F3F7]">
+              <div className="flex-1 min-w-0">
+                <p className="truncate text-sm font-semibold text-[#1A1D23] dark:text-[#F2F3F7]">
                   Luis&apos;s AI Assistant
                 </p>
-                <p className="text-[10px] text-[#9CA3AF] dark:text-[#7A8194]">
+                <p className="truncate text-[10px] text-[#9CA3AF] dark:text-[#7A8194]">
                   mini-RAG · cited answers · Gemini
                 </p>
               </div>
+              {msgs.length > 1 && (
+                <button
+                  onClick={() => { setMsgs([GREETING]); setView("chat"); }}
+                  className="shrink-0 p-2.5 [@media(min-width:640px)_and_(pointer:fine)]:p-1.5 rounded-lg text-[#9CA3AF] dark:text-[#7A8194] hover:text-[#1A1D23] dark:hover:text-[#F2F3F7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                  aria-label="New chat"
+                  title="New chat"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                onClick={() => setBig(!big)}
+                className="hidden sm:block shrink-0 p-2.5 [@media(min-width:640px)_and_(pointer:fine)]:p-1.5 rounded-lg text-[#9CA3AF] dark:text-[#7A8194] hover:text-[#1A1D23] dark:hover:text-[#F2F3F7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label={big ? "Make chat smaller" : "Make chat larger"}
+                title={big ? "Smaller" : "Larger"}
+              >
+                {big ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </button>
               <button
                 onClick={() => setView(view === "chat" ? "kb" : "chat")}
-                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                className={`shrink-0 p-2.5 [@media(min-width:640px)_and_(pointer:fine)]:p-1.5 rounded-lg transition-colors cursor-pointer ${
                   view === "kb"
                     ? "text-[#2456F0] dark:text-[#7C97FF] bg-[#2456F0]/10 dark:bg-[#7C97FF]/15"
                     : "text-[#9CA3AF] dark:text-[#7A8194] hover:text-[#1A1D23] dark:text-[#F2F3F7] dark:hover:text-[#F2F3F7] hover:bg-black/5 dark:hover:bg-white/10"
@@ -354,7 +393,7 @@ export default function AskAI() {
               </button>
               <button
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-lg text-[#9CA3AF] dark:text-[#7A8194] hover:text-[#1A1D23] dark:text-[#F2F3F7] dark:hover:text-[#F2F3F7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                className="shrink-0 p-2.5 [@media(min-width:640px)_and_(pointer:fine)]:p-1.5 rounded-lg text-[#9CA3AF] dark:text-[#7A8194] hover:text-[#1A1D23] dark:text-[#F2F3F7] dark:hover:text-[#F2F3F7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close chat"
               >
                 <X className="w-4 h-4" />
@@ -363,7 +402,13 @@ export default function AskAI() {
 
             {view === "kb" ? (
               /* ---------------- Knowledge base view ---------------- */
-              <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 py-4">
+              <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 pb-4">
+                <button
+                  onClick={() => setView("chat")}
+                  className="sticky top-0 z-10 -mx-4 mb-3 w-[calc(100%+2rem)] flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#2456F0] dark:text-[#7C97FF] bg-white/95 dark:bg-[#161A24]/95 backdrop-blur border-b border-[#E5E4E0] dark:border-[#252A36] cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" /> Back to chat
+                </button>
                 <p className="text-[11px] text-[#6B7280] dark:text-[#9AA1B2] mb-3">
                   Every answer is grounded in these{" "}
                   {kb?.files.length ?? "…"} sources, built from the same data

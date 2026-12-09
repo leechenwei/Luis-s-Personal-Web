@@ -158,6 +158,7 @@ export function getNoteSections() {
       const text = (i === 0 ? part : rest.join("\n")).replace(/\n{2,}/g, "\n").trim();
       return {
         slug,
+        anchor: i === 0 ? "" : head.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
         title: i === 0 ? meta.title : `${meta.title}: ${head.trim()}`,
         text: i === 0 ? `${meta.summary}\n${text}` : text,
       };

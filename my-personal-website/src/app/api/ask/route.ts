@@ -95,7 +95,7 @@ function buildChunks(): Chunk[] {
 
   for (const s of getNoteSections()) {
     chunks.push({
-      source: `notes/${s.slug}.md`,
+      source: `notes/${s.slug}.md${s.anchor ? `#${s.anchor}` : ""}`,
       title: `Note: ${s.title}`,
       text: `${s.text}\nRead the full note at /notes/${s.slug}.`,
     });
