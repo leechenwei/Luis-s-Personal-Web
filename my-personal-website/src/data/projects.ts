@@ -360,7 +360,7 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
   {
     company: "Inside Advisory Sdn Bhd",
-    role: "Full-stack Developer & AI Engineer",
+    role: "AI Engineer & Full-stack Developer",
     period: "Aug 2025 – Present",
     location: "Puchong, Malaysia",
     description: [
