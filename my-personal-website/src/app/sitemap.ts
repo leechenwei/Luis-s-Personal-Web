@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getNotes } from "@/lib/notes";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = "https://luis-s-personal-web.vercel.app";
+  const base = "https://luislee6669.xyz";
   return [
     { url: base, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/projects/agentic-rag`, changeFrequency: "monthly", priority: 0.8 },

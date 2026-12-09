@@ -11,7 +11,7 @@ const PERSON_LD = {
   name: "Lee Chen Wei",
   alternateName: "Luis",
   jobTitle: "Applied AI Engineer",
-  url: "https://luis-s-personal-web.vercel.app",
+  url: "https://luislee6669.xyz",
   email: "mailto:LuisLCW02@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -59,7 +59,7 @@ const DESCRIPTION =
   "Applied AI Engineer in Malaysia. Projects include a public self-evaluating RAG chatbot, a dialogue system, and client SaaS apps. Read the portfolio, walk it in 3D, or ask its built-in AI.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://luis-s-personal-web.vercel.app"),
+  metadataBase: new URL("https://luislee6669.xyz"),
   title: TITLE,
   description: DESCRIPTION,
   keywords: [

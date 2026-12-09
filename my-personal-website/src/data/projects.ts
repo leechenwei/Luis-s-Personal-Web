@@ -148,7 +148,7 @@ export const projects: Project[] = [
     ],
     icon: "Sparkles",
     link: "https://github.com/leechenwei/Luis-s-Personal-Web",
-    demo: "https://luis-s-personal-web.vercel.app/3d",
+    demo: "https://luislee6669.xyz/3d",
   },
   {
     id: "life-system",

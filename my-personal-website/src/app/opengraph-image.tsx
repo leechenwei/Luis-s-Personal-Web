@@ -119,7 +119,7 @@ export default function OGImage() {
             fontWeight: 700,
           }}
         >
-          luis-s-personal-web.vercel.app
+          luislee6669.xyz
         </div>
       </div>
     ),

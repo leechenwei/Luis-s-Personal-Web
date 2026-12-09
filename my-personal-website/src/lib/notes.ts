@@ -130,16 +130,43 @@ const bareLink = (t: Tokens.Paragraph) => {
 
 /* ---------- parsing ---------- */
 
-async function parse(file: string): Promise<Note> {
+function read(file: string) {
   const raw = fs.readFileSync(path.join(DIR, file), "utf8").replace(/\r\n/g, "\n");
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`${file}: missing --- front matter ---`);
-  const meta = Object.fromEntries(
+  const meta: Record<string, string> = Object.fromEntries(
     m[1].split("\n").filter((l) => l.includes(":")).map((l) => {
       const i = l.indexOf(":");
       return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
     }),
   );
+  return { meta, m };
+}
+
+/* Published English notes as plain-text sections (one per "## " heading), for the Ask AI knowledge base. */
+export function getNoteSections() {
+  return fs.readdirSync(DIR).filter((f) => f.endsWith(".md") && !f.endsWith(".zh.md")).flatMap((file) => {
+    const { meta, m } = read(file);
+    if (meta.draft === "true") return [];
+    const slug = file.replace(/\.md$/, "");
+    const plain = m[2]
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // links keep their text
+      .replace(/\*\*|`/g, "");
+    return plain.split(/^## /m).map((part, i) => {
+      const [head, ...rest] = part.split("\n");
+      const text = (i === 0 ? part : rest.join("\n")).replace(/\n{2,}/g, "\n").trim();
+      return {
+        slug,
+        title: i === 0 ? meta.title : `${meta.title}: ${head.trim()}`,
+        text: i === 0 ? `${meta.summary}\n${text}` : text,
+      };
+    }).filter((s) => s.text);
+  });
+}
+
+async function parse(file: string): Promise<Note> {
+  const { meta, m } = read(file);
   for (const k of ["title", "date", "summary", "kind"]) if (!meta[k]) throw new Error(`${file}: front matter needs "${k}"`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${file}: date must be YYYY-MM-DD`);
   if (!(meta.kind in KINDS)) throw new Error(`${file}: kind must be one of ${Object.keys(KINDS).join(", ")}`);
@@ -152,7 +179,7 @@ async function parse(file: string): Promise<Note> {
   const promise = m[2].match(PROMISE) ?? m[2].match(PROMISE_ZH);
   if (promise && meta.allow_promises !== "true")
     throw new Error(`${file}: "${promise[0]}" promises future work. Remove it, or add "allow_promises: true" if the owner approved it`);
-  if (raw.includes(EM_DASH)) throw new Error(`${file}: no em-dash in notes, use a comma, colon or full stop`);
+  if (m[0].includes(EM_DASH)) throw new Error(`${file}: no em-dash in notes, use a comma, colon or full stop`);
 
   const headings: Heading[] = [];
   const previews = new Map<string, Preview>();

@@ -6,6 +6,7 @@ import {
   awards,
   techStack,
 } from "@/data/projects";
+import { getNoteSections } from "@/lib/notes";
 
 /* ================================================================== */
 /*  Mini-RAG over the portfolio.                                       */
@@ -50,7 +51,7 @@ function buildChunks(): Chunk[] {
   for (const e of experiences) {
     chunks.push({
       source: `experience/${e.company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`,
-      title: `${e.company}: ${e.role}`,
+      title: `Work experience: ${e.company}, ${e.role}`,
       text: [
         `${e.company}, ${e.role} (${e.period}, ${e.location}).`,
         ...e.description.map((d) => `- ${d.replace(/\*\*/g, "")}`),
@@ -85,9 +86,17 @@ function buildChunks(): Chunk[] {
 
   chunks.push({
     source: "tech-stack.md",
-    title: "Tech stack",
+    title: "Tech stack and technical skills",
     text: `Skills and tools: ${techStack.map((t) => t.name).join(", ")}.`,
   });
+
+  for (const s of getNoteSections()) {
+    chunks.push({
+      source: `notes/${s.slug}.md`,
+      title: `Note: ${s.title}`,
+      text: `${s.text}\nRead the full note at /notes/${s.slug}.`,
+    });
+  }
 
   return chunks.map((c, i) => ({ ...c, id: i }));
 }
@@ -96,8 +105,10 @@ const CHUNKS = buildChunks();
 
 /* ------------------ lexical BM25-style retrieval ------------------ */
 
+// Question words match everything, so they only add noise to the score.
+const STOP = new Set("a an and are as at be by can did do does for from has have he her his how i in is it me my of on or she so that the their them they this to was we were what when where which who why will with you your luis lee".split(" "));
 const tokenize = (s: string): string[] =>
-  s.toLowerCase().match(/[a-z0-9+#.@]+/g) ?? [];
+  (s.toLowerCase().match(/[a-z0-9+#.@]+/g) ?? []).filter((t) => !STOP.has(t));
 
 // Precompute document frequencies + token counts
 const DOC_TOKENS = CHUNKS.map((c) => tokenize(`${c.title} ${c.text}`));
@@ -121,6 +132,8 @@ function retrieve(query: string, k = 4) {
       if (tf > 0) score += idf * (tf / (tf + 1.2)); // saturating tf
       if (titleToks.has(q)) score += idf * 0.6; // title boost
     }
+    // Notes outnumber the profile sections; down-weight them so recruiter facts win ties.
+    if (chunk.source.startsWith("notes/")) score *= 0.6;
     return { chunk, score };
   })
     .filter((s) => s.score > 0)
@@ -159,7 +172,7 @@ function rateLimited(ip: string): boolean {
 export async function GET() {
   return NextResponse.json({
     pipeline: {
-      chunking: "section-level (1 chunk per section / project)",
+      chunking: "section-level (1 chunk per section / project / note section)",
       retrieval: "lexical BM25-style, saturating tf + title boost",
       topK: 4,
       model: "gemini-flash-latest",
