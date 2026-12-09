@@ -27,13 +27,17 @@ All commands run from `my-personal-website/`. Deployed by Vercel on push to `mai
 | Home page | `/` | 200, the `<h1>` contains "Lee Chen Wei" |
 | 3D world | `/3d` | 200, then in a browser: "Loading 3D world…" gives way to the scene. Needs a real browser (WebGL); curl proves only the shell |
 | RAG case study | `/projects/agentic-rag` | 200 |
+| Notes list | `/notes` | 200, lists every note in `content/notes/` that is not `draft: true` (drafts show in `npm run dev` only) |
+| Category filter | `/notes?kind=lesson` (or toolkit, story) | 200, only that kind is listed; chips show counts |
+| Chinese version | `/notes/<file-name>/zh` | 200 when `<file-name>.zh.md` exists, else 404; the post shows an English / 中文 switch |
+| One note | `/notes/<file-name>` | 200 for a published note; 404 for a draft in a production build. A note with an em-dash or bad front matter fails the build on purpose |
 | Ask AI knowledge base | `GET /api/ask` | JSON with `files` (18 at last check) |
 | Ask AI chat | `POST /api/ask` | With a key: an answer with [n] citations. Without a key: 503 "AI is offline right now…" |
 | Share image | `/opengraph-image` | 200 `image/png`. Open it and look: no em-dash, claims match `src/data` |
 | SEO | `/robots.txt`, `/sitemap.xml` | 200 |
 | Unknown page | any other path | 404 |
 
-Visual changes: take a screenshot at desktop and mobile widths and look at it. Project images load from `public/media/thumbs/` (480 px); the full-size files in `public/media/` open on click.
+Visual changes: screenshot with `impeccable shot <url> --viewport 1280x800` and `--viewport 390x844`, then look at both. Project images load from `public/media/thumbs/` (480 px); the full-size files in `public/media/` open on click.
 
 ## Content rules (from the owner)
 
@@ -45,6 +49,8 @@ Visual changes: take a screenshot at desktop and mobile widths and look at it. P
 
 - Next warns about multiple lockfiles (a stray `~/package-lock.json` exists). It is only a warning.
 - `/api/ask` rate limit is in memory per server instance (10 per minute per IP). It resets on each deploy and is not shared across instances.
+- Notes: front matter needs `title`, `date`, `summary`, `kind` (lesson | toolkit | story), optional `cover` + `cover_alt` (a file in `public/`, else the build fails). Note photos live in `public/notes/<slug>/`. A promise to readers ("I will write...", "coming soon", "not public yet") fails the build unless front matter has `allow_promises: true`, which needs the owner's approval. A bare URL alone on its own line becomes a link preview card; the page is fetched once at build time, and an offline or failed fetch gives a plain card instead of a broken build.
+- The owner often keeps `next dev -p 3001` running. `npm run build` writes the same `.next/` folder and can break that dev server: check `lsof -iTCP:3001`, and skip the build or tell the owner to restart dev after it.
 - Do not push from the wrong GitHub account: the repo belongs to `leechenwei`. Check `gh auth status` first.
 
 Last verified: 2026-12-09

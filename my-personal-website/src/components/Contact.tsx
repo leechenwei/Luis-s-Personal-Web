@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { personalInfo } from "@/data/projects";
 import { FileText, MessageCircle, Github, Linkedin, Mail } from "lucide-react";
 
@@ -51,6 +52,7 @@ export default function Contact() {
           <a href="#projects" className="py-1 hover:text-[#2456F0] dark:hover:text-[#7C97FF] transition-colors">projects</a>
           <a href="#awards" className="py-1 hover:text-[#2456F0] dark:hover:text-[#7C97FF] transition-colors">education</a>
           <a href="/3d" className="py-1 hover:text-[#2456F0] dark:hover:text-[#7C97FF] transition-colors">3d world</a>
+          <Link href="/notes" className="py-1 hover:text-[#2456F0] dark:hover:text-[#7C97FF] transition-colors">notes</Link>
           <a href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-[#2456F0] dark:hover:text-[#7C97FF] transition-colors">résumé</a>
         </nav>
         <p className="mt-4 font-mono-ui text-[12px] text-[#6B7280] dark:text-[#7A8194]">

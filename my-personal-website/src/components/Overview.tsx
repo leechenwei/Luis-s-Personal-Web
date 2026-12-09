@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FileText, MessageCircle, ChevronDown, Gamepad2 } from "lucide-react";
+import { FileText, MessageCircle, ChevronDown, Gamepad2, NotebookPen } from "lucide-react";
 import { personalInfo } from "@/data/projects";
 
 /* The 10-second recruiter view: first page of the dossier. */
@@ -33,6 +33,7 @@ const JUMP = [
   ["#experience", "experience"],
   ["#projects", "projects"],
   ["#awards", "education"],
+  ["#notes", "notes"],
   ["#contact", "contact"],
 ];
 
@@ -135,7 +136,9 @@ export default function Overview() {
           <p className="max-w-[70ch] text-[13px] md:text-sm text-[#6B7280] dark:text-[#9AA1B2]">
             Further down: 8 projects with screenshots and architecture
             diagrams, an AI that answers questions about me with citations, and
-            a 3D world you can walk.
+            a 3D world you can walk. I also write{" "}
+            <Link href="/notes" className={a}>notes</Link> on how I decide what
+            to build and how I work with AI.
           </p>
           <div className="mt-3.5 flex flex-wrap gap-2 md:gap-2.5">
             <a
@@ -151,6 +154,13 @@ export default function Overview() {
             >
               <Gamepad2 className="w-4 h-4" />
               Enter the 3D world
+            </Link>
+            <Link
+              href="/notes"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#0E7C66]/35 dark:border-[#4FD1B0]/40 bg-[#0E7C66]/5 dark:bg-[#4FD1B0]/10 text-[13px] md:text-sm font-medium text-[#0E7C66] dark:text-[#4FD1B0] hover:bg-[#0E7C66]/12 dark:hover:bg-[#4FD1B0]/20 transition-colors cursor-pointer"
+            >
+              <NotebookPen className="w-4 h-4" />
+              Read my notes
             </Link>
           </div>
           {/* Section jump row for phones; the desktop rail lives in Header */}

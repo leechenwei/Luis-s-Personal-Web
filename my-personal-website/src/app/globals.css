@@ -66,6 +66,47 @@
   .section-title {
     @apply font-display text-xl md:text-2xl font-bold text-[#1A1D23] dark:text-[#F2F3F7];
   }
+
+  /* Rendered Markdown in /notes/[slug]; same palette and rhythm as the case study */
+  .note { @apply text-[16px] md:text-[17px] leading-[1.75] text-[#374151] dark:text-[#C3C8D4]; }
+  .note > * + * { @apply mt-5; }
+  .note h2 { @apply relative mt-14 font-display text-2xl md:text-[1.75rem] font-bold leading-snug text-[#1A1D23] dark:text-[#F2F3F7] scroll-mt-24; text-wrap: balance; }
+  .note h3 { @apply relative mt-10 font-display text-lg md:text-xl font-bold text-[#1A1D23] dark:text-[#F2F3F7] scroll-mt-24; }
+  .note h2 + *, .note h3 + * { @apply mt-3; }
+  .note .anchor { @apply absolute -left-6 top-0 bottom-0 w-6 opacity-0 transition-opacity; }
+  .note .anchor::before { content: "#"; @apply font-mono-ui font-normal text-[#2456F0]/60 dark:text-[#7C97FF]/60; }
+  .note h2:hover .anchor, .note h3:hover .anchor { @apply opacity-100; }
+  .note ul { @apply list-disc pl-6 space-y-2; }
+  .note ol { @apply list-decimal pl-6 space-y-2; }
+  .note li::marker { @apply text-[#6B7280] dark:text-[#9AA1B2]; }
+  .note li > ul, .note li > ol { @apply mt-2; }
+  .note strong { @apply font-semibold text-[#1A1D23] dark:text-[#F2F3F7]; }
+  .note a { @apply text-[#2456F0] dark:text-[#7C97FF] underline underline-offset-[3px] decoration-[#2456F0]/30 dark:decoration-[#7C97FF]/40 hover:decoration-[#2456F0] dark:hover:decoration-[#7C97FF]; }
+  .note a.ext::after {
+    content: ""; @apply inline-block w-[0.7em] h-[0.7em] ml-[0.15em] align-[0.05em] bg-current opacity-70;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .note :not(pre) > code { @apply font-mono-ui text-[0.88em] px-1.5 py-0.5 rounded bg-[#F1F0EC] dark:bg-[#1C2130] text-[#1A1D23] dark:text-[#E4E7EE]; }
+  .note pre { @apply font-mono-ui text-[13.5px] leading-relaxed overflow-x-auto rounded-lg border border-[#E5E4E0] dark:border-[#252A36] bg-[#F6F5F1] dark:bg-[#121620] p-4 text-[#1A1D23] dark:text-[#E4E7EE]; }
+  .note blockquote { @apply rounded-lg bg-[#2456F0]/[0.06] dark:bg-[#7C97FF]/10 px-5 py-4 text-[#1A1D23] dark:text-[#E4E7EE]; }
+  .note blockquote > * + * { @apply mt-3; }
+  .note hr { @apply my-12 border-[#E5E4E0] dark:border-[#252A36]; }
+  .note figure img { @apply w-full rounded-lg border border-[#E5E4E0] dark:border-[#252A36]; }
+  .note figcaption { @apply mt-2 text-center font-mono-ui text-[12px] text-[#6B7280] dark:text-[#9AA1B2]; }
+  .note table { @apply block w-full overflow-x-auto text-left text-[15px]; border-collapse: collapse; }
+  .note th { @apply py-2.5 pr-4 font-semibold text-[#1A1D23] dark:text-[#F2F3F7]; }
+  .note td { @apply py-2.5 pr-4 align-top border-t border-[#E5E4E0] dark:border-[#252A36]; }
+
+  /* Link preview card: a bare URL alone on its own line */
+  .note a.lp { @apply flex flex-col sm:flex-row overflow-hidden rounded-xl border border-[#E5E4E0] dark:border-[#252A36] bg-white dark:bg-[#161A24] no-underline shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-[border-color,box-shadow,transform] duration-200 hover:border-[#2456F0]/40 dark:hover:border-[#7C97FF]/50 hover:shadow-[0_6px_20px_-8px_rgba(36,86,240,0.25)] hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2456F0]; }
+  /* og:images are ~1.91:1 and often hold text (GitHub), so never crop them */
+  .note .lp-media { @apply flex shrink-0 items-center sm:w-[42%] bg-[#F1F0EC] dark:bg-[#1C2130] border-b sm:border-b-0 sm:border-r border-[#E5E4E0] dark:border-[#252A36]; }
+  .note .lp-img { @apply block w-full aspect-[1.91/1] object-cover; }
+  .note .lp-text { @apply flex min-w-0 flex-1 flex-col gap-1.5 p-4 md:p-5; }
+  .note .lp-title { @apply font-display text-[16px] font-bold leading-snug text-[#1A1D23] dark:text-[#F2F3F7]; }
+  .note .lp-desc { @apply text-[14px] leading-normal text-[#374151] dark:text-[#C3C8D4] line-clamp-2; }
+  .note .lp-host { @apply mt-auto pt-1 font-mono-ui text-[12px] text-[#6B7280] dark:text-[#9AA1B2] truncate; }
 }
 
 @media (prefers-reduced-motion: reduce) {

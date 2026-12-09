@@ -1,5 +1,3 @@
-"use client";
-
 import Header from "@/components/Header";
 import Overview from "@/components/Overview";
 import About from "@/components/About";
@@ -8,6 +6,7 @@ import Projects from "@/components/Projects";
 import Awards from "@/components/Awards";
 import Contact from "@/components/Contact";
 import AskAI from "@/components/AskAI";
+import NotesTeaser from "@/components/NotesTeaser";
 
 export default function Home() {
   return (
@@ -28,6 +27,9 @@ export default function Home() {
         </section>
         <section id="awards">
           <Awards />
+        </section>
+        <section id="notes">
+          <NotesTeaser />
         </section>
         <section id="contact">
           <Contact />
