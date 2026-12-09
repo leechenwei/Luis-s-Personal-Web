@@ -296,7 +296,7 @@ function buildExhibits(): Exhibit[] {
   ex.push(
     ...company.map(
       (p, i): Exhibit => ({
-        zone: i === 0 ? "Inside Advisory Work" : undefined,
+        zone: i === 0 ? "Company Work" : undefined,
         chip: "COMPANY · " + p.category.toUpperCase(),
         title: p.title,
         subtitle: p.tagline,

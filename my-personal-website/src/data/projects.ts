@@ -369,7 +369,6 @@ export const experiences: Experience[] = [
       "Prototyped 'AI Conversational Lead Intelligence', a real-time WhatsApp webhook pipeline with multi-criteria **LLM-based lead scoring** and Groq Whisper voice/image transcription for CRM intelligence",
       "Delivered **3 client SaaS apps** end-to-end on Next.js + Supabase (**RM5k MRR**) across AV/IoT, steel manufacturing, and education: an ERP with 10+ modules (**20 daily users**), a FIFO manufacturing system with QR-driven cutting operations, and a coding-school platform; also automated P&L / balance-sheet pipelines with n8n and Node/Express plus a live dashboard",
       "Maintain **3 pre-existing production SaaS systems** (pest control, fire safety, concrete manufacturing): bug fixes, feature requests, user support, and performance triage across TypeScript / Node.js codebases",
-      "Since Feb 2026, continue the engagement as an outsource-based contractor, building and maintaining the same client applications",
     ],
     side: "right",
   },
