@@ -31,8 +31,9 @@ All commands run from `my-personal-website/`. Deployed by Vercel on push to `mai
 | Category filter | `/notes?kind=lesson` (or toolkit, story) | 200, only that kind is listed; chips show counts |
 | Chinese version | `/notes/<file-name>/zh` | 200 when `<file-name>.zh.md` exists, else 404; the post shows an English / 中文 switch |
 | One note | `/notes/<file-name>` | 200 for a published note; 404 for a draft in a production build. A note with an em-dash or bad front matter fails the build on purpose |
-| Ask AI knowledge base | `GET /api/ask` | JSON with `files` (18 at last check) |
-| Ask AI chat | `POST /api/ask` | With a key: an answer with [n] citations. Without a key: 503 "AI is offline right now…" |
+| Ask AI knowledge base | `GET /api/ask` | JSON with `files` (57 on 2026-12-10: site data plus one per note section, e.g. `notes/<slug>.md#<heading>`). Every `source` must be unique, else a citation opens several entries |
+| Ask AI chat | `POST /api/ask`, body `{"messages":[{"role":"user","text":"What was his CGPA?"}]}` (field is `text`, not `content`) | With a key: 200, "3.80 / 4.00" with [n] citing `education.md`. Gemini busy or timed out: tries `gemini-flash-lite-latest`, then 200 with a "model is busy" list of matching sources. No key: 503 "AI is offline right now…" |
+| Ask AI panel | `/`, button "Ask AI about Luis" | Run `node .claude/skills/verify-portfolio/askai-screens.mjs` against a dev server (see the file header). 11 screens, 280px fold phone to 1920 desktop; every column must be `true` and `errors` 0. It checks: fits the screen (small and large), citation opens sources, "Back to chat" stays visible on scroll, chat kept after reload, "New chat" clears, close |
 | Share image | `/opengraph-image` | 200 `image/png`. Open it and look: no em-dash, claims match `src/data` |
 | SEO | `/robots.txt`, `/sitemap.xml` | 200 |
 | Unknown page | any other path | 404 |
@@ -53,4 +54,4 @@ Visual changes: screenshot with `impeccable shot <url> --viewport 1280x800` and 
 - The owner often keeps `next dev -p 3001` running. `npm run build` writes the same `.next/` folder and can break that dev server: check `lsof -iTCP:3001`, and skip the build or tell the owner to restart dev after it.
 - Do not push from the wrong GitHub account: the repo belongs to `leechenwei`. Check `gh auth status` first.
 
-Last verified: 2026-12-09
+Last verified: 2026-12-10
