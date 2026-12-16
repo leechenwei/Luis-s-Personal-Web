@@ -12,7 +12,7 @@ export default function Contact() {
         Get in touch
       </h2>
       <p className="mt-4 text-[15px] text-[#6B7280] dark:text-[#9AA1B2] max-w-md">
-        I&apos;m open to Applied AI Engineer roles. WhatsApp reaches me
+        I&apos;m open to graduate and junior AI / software engineer roles. WhatsApp reaches me
         fastest. The Ask AI button answers questions about my work.
       </p>
 

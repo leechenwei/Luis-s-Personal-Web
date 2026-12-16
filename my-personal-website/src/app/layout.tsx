@@ -10,7 +10,7 @@ const PERSON_LD = {
   "@type": "Person",
   name: "Lee Chen Wei",
   alternateName: "Luis",
-  jobTitle: "Applied AI Engineer",
+  jobTitle: "AI Engineer",
   url: "https://luislee6669.xyz",
   email: "mailto:LuisLCW02@gmail.com",
   address: {
@@ -21,10 +21,6 @@ const PERSON_LD = {
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "University of Malaya",
-  },
-  worksFor: {
-    "@type": "Organization",
-    name: "Inside Advisory Sdn Bhd",
   },
   knowsAbout: [
     "Retrieval-Augmented Generation",
@@ -54,16 +50,16 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const TITLE = "Lee Chen Wei (Luis) | Applied AI Engineer";
+const TITLE = "Lee Chen Wei (Luis) | AI Engineer";
 const DESCRIPTION =
-  "Applied AI Engineer in Malaysia. Projects include a public self-evaluating RAG chatbot, a dialogue system, and client SaaS apps. Read the portfolio, walk it in 3D, or ask its built-in AI.";
+  "AI engineer and Computer Science (AI) graduate in Malaysia. Projects include a public self-evaluating RAG chatbot, a dialogue system, and client SaaS apps. Read the portfolio, walk it in 3D, or ask its built-in AI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://luislee6669.xyz"),
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "Applied AI Engineer",
+    "AI Engineer",
     "RAG",
     "LLM",
     "LangGraph",
@@ -81,7 +77,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    siteName: "Luis, Applied AI Engineer",
+    siteName: "Luis, AI Engineer",
     type: "website",
     locale: "en_US",
   },

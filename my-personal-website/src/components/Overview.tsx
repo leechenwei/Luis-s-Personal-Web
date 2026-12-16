@@ -48,9 +48,9 @@ export default function Overview() {
               <span className="text-[#2456F0] dark:text-[#7C97FF]">(Luis)</span>
             </h1>
             <p className="mt-3 text-base md:text-lg text-[#1A1D23] dark:text-[#F2F3F7]">
-              <strong className="font-semibold">Applied AI Engineer</strong>.
-              I build retrieval chatbots, AI assistants, and the full-stack apps
-              around them.
+              <strong className="font-semibold">AI Engineer</strong> and
+              Computer Science (AI) graduate. I build retrieval chatbots, AI
+              assistants, and the full-stack apps around them.
             </p>
             <p className="font-mono-ui text-[12px] md:text-[13px] text-[#6B7280] dark:text-[#9AA1B2] mt-2">
               {personalInfo.location} ·{" "}

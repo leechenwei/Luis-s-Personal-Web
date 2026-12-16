@@ -39,8 +39,8 @@ export interface Award {
 export const personalInfo = {
   name: "Lee Chen Wei",
   alias: "Luis",
-  title: "Applied AI Engineer",
-  subtitle: "Production LLM systems",
+  title: "AI Engineer",
+  subtitle: "Computer Science (AI) graduate building RAG, agents and evaluation",
   location: "Selangor, Malaysia",
   email: "LuisLCW02@gmail.com",
   phone: "+60 16-219 3255",
@@ -48,7 +48,7 @@ export const personalInfo = {
   github: "https://github.com/leechenwei",
   linkedin: "https://www.linkedin.com/in/luislcw02/",
   resumeUrl: "/Lee_Chen_Wei_Resume.pdf",
-  bio: "I studied Computer Science (AI) at University of Malaya and graduated with Distinction. Since then I have built LLM systems and client SaaS apps at Inside Advisory, and I still maintain several of them.",
+  bio: "I studied Computer Science (AI) at University of Malaya and graduated with Distinction. I interned at Dell Technologies and at Inside Advisory, where I built client SaaS apps. Since February 2026 I have worked part-time as a freelancer with Inside Advisory as my main client, building LLM systems and maintaining several production apps.",
   education: {
     university: "University of Malaya",
     degree: "Bachelor of Computer Science (Artificial Intelligence)",
@@ -359,18 +359,28 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    company: "Inside Advisory Sdn Bhd",
-    role: "AI Engineer & Full-stack Developer",
-    period: "Aug 2025 – Present",
-    location: "Puchong, Malaysia",
+    company: "Self-employed · main client Inside Advisory",
+    role: "Freelance AI & Full-stack Developer (Part-time)",
+    period: "Feb 2026 – Present",
+    location: "Selangor, Malaysia",
     description: [
       "Built **Inside Assistant**, an AI assistant that **8–10 staff used daily** on WhatsApp, web and Lark to schedule meetings, draft documents and pass updates between teammates. It remembered each person's context, so nobody had to repeat themselves. It has since been retired",
       "Built it on Next.js with per-person memory (Supabase pgvector, OpenAI embeddings), and moved the AI model from a self-hosted Claude proxy to BytePlus to **cut running costs**",
       "Prototyped 'AI Conversational Lead Intelligence', a real-time WhatsApp webhook pipeline with multi-criteria **LLM-based lead scoring** and Groq Whisper voice/image transcription for CRM intelligence",
-      "Delivered **3 client SaaS apps** end-to-end on Next.js + Supabase (**RM5k MRR**) across AV/IoT, steel manufacturing, and education: an ERP with 10+ modules (**20 daily users**), a FIFO manufacturing system with QR-driven cutting operations, and a coding-school platform; also automated P&L / balance-sheet pipelines with n8n and Node/Express plus a live dashboard",
       "Maintain **3 pre-existing production SaaS systems** (pest control, fire safety, concrete manufacturing): bug fixes, feature requests, user support, and performance triage across TypeScript / Node.js codebases",
     ],
     side: "right",
+  },
+  {
+    company: "Inside Advisory",
+    role: "AI Engineer Intern",
+    period: "Aug 2025 – Jan 2026",
+    location: "Puchong, Malaysia",
+    description: [
+      "Delivered **3 client SaaS apps** end-to-end on Next.js + Supabase across AV/IoT, steel manufacturing, and education: an ERP with 10+ modules (**20 daily users**), a FIFO manufacturing system with QR-driven cutting operations, and a coding-school platform",
+      "Automated P&L / balance-sheet pipelines with n8n and Node/Express, with a live dashboard",
+    ],
+    side: "left",
   },
   {
     company: "Dell Technologies",
@@ -382,7 +392,7 @@ export const experiences: Experience[] = [
       "Expanded centralized monitoring to **3 database types**, reducing reliance on manual checks and agent installations",
       "Implemented **integrated alerting** with critical categorization, improving resource visibility and cross-team incident response",
     ],
-    side: "left",
+    side: "right",
   },
   {
     company: "Great Impressive Management Services",
@@ -393,7 +403,7 @@ export const experiences: Experience[] = [
       "Managed data entry and maintenance in SQL Accounting Software, ensuring database integrity and availability",
       "Maintained IT devices and accounting software, minimizing downtime for company systems",
     ],
-    side: "right",
+    side: "left",
   },
 ];
 
@@ -424,7 +434,7 @@ export const techStack = [
   { name: "Hybrid Search (Dense + BM25 + RRF)", category: "ai" },
   { name: "BGE Reranker", category: "ai" },
   { name: "Function Calling", category: "ai" },
-  { name: "RAG Evaluation (Hit@k, MRR)", category: "ai" },
+  { name: "RAG Evaluation (Hit@k, MRR, LLM-as-judge)", category: "ai" },
   // LLM APIs
   { name: "BytePlus", category: "ai" },
   { name: "Google Gemini", category: "ai" },
